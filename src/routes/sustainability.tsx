@@ -59,7 +59,7 @@ function SustainabilityPage() {
             title={<>Numbers that <em className="font-display italic text-clay">matter</em>.</>}
           />
           <div className="mt-12 grid gap-px bg-border rounded-2xl overflow-hidden md:grid-cols-2 lg:grid-cols-4">
-            {data.impact.map((s) => (
+            {data.impact.map((s : any) => (
               <div key={s.label} className="bg-cream p-8">
                 <p className="font-display text-5xl text-forest-deep">{s.value}</p>
                 <p className="mt-3 text-sm text-foreground/65 leading-relaxed">{s.label}</p>
@@ -79,7 +79,7 @@ function SustainabilityPage() {
             />
           </div>
           <ul className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
-            {data.commitments.map((c, i) => (
+            {data.commitments.map((c : any, i : number) => (
               <motion.li
                 key={c.title}
                 initial={{ opacity: 0, y: 16 }}
@@ -105,7 +105,7 @@ function SustainabilityPage() {
               Built on the world's leading standards.
             </h2>
             <ul className="mt-8 flex flex-wrap gap-2.5">
-              {data.frameworks.map((f) => (
+              {data.frameworks.map((f : any) => (
                 <li
                   key={f}
                   className="rounded-full border border-forest-deep/20 bg-card px-4 py-2 text-sm text-forest-deep"
@@ -121,7 +121,7 @@ function SustainabilityPage() {
               UN Sustainable Development Goals.
             </h2>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {data.sdgs.map((s) => (
+              {data.sdgs.map((s : any) => (
                 <li
                   key={s.code}
                   className="flex items-center gap-3 rounded-xl border border-border/60 bg-card p-4"
@@ -145,7 +145,7 @@ function SustainabilityPage() {
             title={<>Read the <em className="font-display italic text-clay">full story</em>.</>}
           />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {data.reports.map((r) => (
+            {data.reports.map((r : any) => (
               <div
                 key={r.title}
                 className="rounded-2xl bg-cream border border-border/60 p-6 flex flex-col hover-lift"
