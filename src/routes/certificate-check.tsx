@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Search, ShieldCheck, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api, type Certificate } from "@/lib/api";
@@ -43,13 +44,16 @@ function CertificateCheckPage() {
 
   return (
     <>
-      <section className="pt-40 pb-12 md:pt-48 md:pb-16 bg-sand/40">
-        <div className="container-edge max-w-4xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-clay">Verify a certificate</p>
-          <h1 className="mt-5 font-display text-5xl md:text-6xl text-forest-deep leading-[1.05] text-balance">
-            Certificate <em className="not-italic italic text-clay">authenticity</em> check.
+      <section className="relative pt-40 pb-12 md:pt-48 md:pb-16 overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative max-w-4xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-leaf">Verify a certificate</p>
+          <h1 className="mt-5 font-display text-5xl md:text-6xl text-cream leading-[1.05] text-balance">
+            Certificate <em className="not-italic italic text-leaf">authenticity</em> check.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-foreground/70 leading-relaxed">
+          <p className="mt-6 max-w-2xl text-lg text-cream/80 leading-relaxed">
             Enter the certificate ID printed on your NBM-issued certificate to verify its status,
             scope and validity in real time.
           </p>

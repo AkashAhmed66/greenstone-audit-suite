@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Leaf, Target, Globe2 } from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { api, type SustainabilityPayload } from "@/lib/api";
@@ -37,11 +38,13 @@ function SustainabilityPage() {
   return (
     <>
       <section className="pt-40 pb-20 md:pt-48 md:pb-28 bg-gradient-forest text-cream relative overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
         <div className="absolute inset-0 bg-noise opacity-30" />
         <div className="container-edge relative max-w-5xl">
           <p className="text-xs uppercase tracking-[0.3em] text-leaf">Sustainability</p>
           <h1 className="mt-5 font-display text-5xl md:text-7xl leading-[1.02] text-balance">
-            {data.intro.headline}
+            <span className="text-leaf">Sustainability</span> {data.intro.headline}
           </h1>
           <p className="mt-7 max-w-2xl text-lg text-cream/80 leading-relaxed text-pretty">
             {data.intro.body}

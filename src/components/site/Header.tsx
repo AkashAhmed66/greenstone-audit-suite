@@ -67,6 +67,14 @@ export function Header() {
     closeTimer.current = window.setTimeout(() => setOpenDropdown(null), 120);
   };
 
+  const desktopNavColor = scrolled
+    ? "text-foreground/80 hover:text-foreground"
+    : "text-white/90 hover:text-white";
+  const desktopNavActive = scrolled ? "text-foreground" : "text-white";
+  const desktopPhoneColor = scrolled
+    ? "text-foreground/70 hover:text-foreground"
+    : "text-white/85 hover:text-white";
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -74,7 +82,7 @@ export function Header() {
       }`}
     >
       <div className="container-edge flex h-20 items-center justify-between gap-4">
-        <Logo />
+        <Logo tone={scrolled ? "dark" : "light"} />
 
         <nav className="hidden lg:flex items-center gap-0.5">
           {navLinks.map((link) => {
@@ -88,8 +96,8 @@ export function Header() {
               >
                 <Link
                   to={link.to}
-                  className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/75 hover:text-forest-deep transition-colors"
-                  activeProps={{ className: "text-forest-deep" }}
+                  className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors ${desktopNavColor}`}
+                  activeProps={{ className: desktopNavActive }}
                   activeOptions={{ exact: link.to === "/" }}
                 >
                   {link.label}
@@ -129,7 +137,7 @@ export function Header() {
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <a
             href="tel:+8801716403090"
-            className="flex items-center gap-2 text-sm text-foreground/70 hover:text-forest-deep transition-colors"
+            className={`flex items-center gap-2 text-sm transition-colors ${desktopPhoneColor}`}
           >
             <Phone className="h-4 w-4" />
             <span className="hidden xl:inline">+880 1716 403090</span>

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,11 +33,14 @@ function ContactPage() {
 
   return (
     <>
-      <section className="pt-40 pb-12 md:pt-48 md:pb-20 bg-sand/40">
-        <div className="container-edge max-w-5xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-clay">Contact</p>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl text-forest-deep leading-[1.02] text-balance">
-            Let's talk about your <em className="not-italic italic text-clay">next assurance step.</em>
+      <section className="relative pt-40 pb-12 md:pt-48 md:pb-20 overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-leaf">Contact</p>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl text-cream leading-[1.02] text-balance">
+            Let's talk about your <em className="not-italic italic text-leaf">next assurance step.</em>
           </h1>
         </div>
       </section>

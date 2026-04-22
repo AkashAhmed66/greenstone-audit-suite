@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Target, Eye, Heart, Globe2 } from "lucide-react";
 import aboutImg from "@/assets/about-sapling.jpg";
+import heroImg from "@/assets/hero-forest.jpg";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
@@ -27,13 +28,16 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <>
-      <section className="pt-40 pb-16 md:pt-48 md:pb-24 bg-sand/40">
-        <div className="container-edge max-w-5xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-clay">About NBM</p>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl text-forest-deep leading-[1.02] text-balance">
-            An independent voice for <em className="not-italic italic text-clay">responsible</em> business.
+      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-leaf">About NBM</p>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl text-cream leading-[1.02] text-balance">
+            An independent voice for <em className="not-italic italic text-leaf">responsible</em> business.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg text-foreground/70 leading-relaxed text-pretty">
+          <p className="mt-7 max-w-2xl text-lg text-cream/80 leading-relaxed text-pretty">
             NBM International Ltd. is an independent audit, inspection and certification company in
             the ESG domain — Environment, Social and Governance. We deliver one-stop services that
             drive measurable, lasting impact.

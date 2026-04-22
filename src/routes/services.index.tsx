@@ -11,6 +11,7 @@ import {
   Cpu,
   type LucideIcon,
 } from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { api, type ServiceCategory } from "@/lib/api";
@@ -57,13 +58,16 @@ function ServicesPage() {
 
   return (
     <>
-      <section className="pt-40 pb-16 md:pt-48 md:pb-24 bg-sand/40">
-        <div className="container-edge max-w-5xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-clay">Our services</p>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl text-forest-deep leading-[1.02] text-balance">
-            One partner. <em className="not-italic italic text-clay">Seven practices.</em> Every step of the ESG journey.
+      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-leaf">Our services</p>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl text-cream leading-[1.02] text-balance">
+            One partner. <em className="not-italic italic text-leaf">Seven practices.</em> Every step of the ESG journey.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg text-foreground/70 leading-relaxed text-pretty">
+          <p className="mt-7 max-w-2xl text-lg text-cream/80 leading-relaxed text-pretty">
             From compliance audits to SBTi target setting and bespoke software, NBM delivers end-to-end
             assurance and advisory that helps you meet — and exceed — global standards.
           </p>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Scale, Eye, ArrowRight } from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 
@@ -25,15 +26,18 @@ export const Route = createFileRoute("/about/quality-and-integrity")({
 function QualityIntegrityPage() {
   return (
     <>
-      <section className="pt-40 pb-16 md:pt-48 md:pb-24 bg-sand/40">
-        <div className="container-edge max-w-5xl">
-          <Link to="/about" className="text-xs uppercase tracking-[0.3em] text-clay hover:text-forest-deep">
+      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative max-w-5xl">
+          <Link to="/about" className="text-xs uppercase tracking-[0.3em] text-leaf hover:text-cream">
             ← About NBM
           </Link>
-          <h1 className="mt-6 font-display text-5xl md:text-7xl text-forest-deep leading-[1.02] text-balance">
-            Quality & <em className="not-italic italic text-clay">Integrity</em>.
+          <h1 className="mt-6 font-display text-5xl md:text-7xl text-cream leading-[1.02] text-balance">
+            Quality & <em className="not-italic italic text-leaf">Integrity</em>.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg text-foreground/70 leading-relaxed text-pretty">
+          <p className="mt-7 max-w-2xl text-lg text-cream/80 leading-relaxed text-pretty">
             Independence is the foundation of credible assurance. Every NBM engagement is governed by
             an impartiality framework that protects clients, stakeholders and the public interest.
           </p>

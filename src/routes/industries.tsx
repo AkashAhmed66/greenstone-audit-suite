@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shirt, Factory, Wheat, Hammer, Cpu, Truck } from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const Route = createFileRoute("/industries")({
@@ -34,13 +35,16 @@ const industries = [
 function IndustriesPage() {
   return (
     <>
-      <section className="pt-40 pb-16 md:pt-48 md:pb-24 bg-sand/40">
-        <div className="container-edge max-w-5xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-clay">Industries</p>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl text-forest-deep leading-[1.02] text-balance">
-            Sector expertise where <em className="not-italic italic text-clay">it matters most.</em>
+      <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+        <img src={heroImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/45 via-forest-deep/35 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-leaf">Industries</p>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl text-cream leading-[1.02] text-balance">
+            Sector expertise where <em className="not-italic italic text-leaf">it matters most.</em>
           </h1>
-          <p className="mt-7 max-w-2xl text-lg text-foreground/70 leading-relaxed text-pretty">
+          <p className="mt-7 max-w-2xl text-lg text-cream/80 leading-relaxed text-pretty">
             Every industry has its own risks, regulations and opportunities. Our auditors bring
             deep, sector-specific knowledge to every engagement.
           </p>
