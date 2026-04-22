@@ -64,9 +64,9 @@ const TrainingsIndexRoute = TrainingsIndexRouteImport.update({
   getParentRoute: () => TrainingsRoute,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesRoute,
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const TrainingsSchedulesRoute = TrainingsSchedulesRouteImport.update({
   id: '/schedules',
@@ -74,9 +74,9 @@ const TrainingsSchedulesRoute = TrainingsSchedulesRouteImport.update({
   getParentRoute: () => TrainingsRoute,
 } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ServicesRoute,
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AboutWhoWeWorkWithRoute = AboutWhoWeWorkWithRouteImport.update({
   id: '/who-we-work-with',
@@ -190,6 +190,8 @@ export interface RootRouteChildren {
   IndustriesRoute: typeof IndustriesRoute
   SustainabilityRoute: typeof SustainabilityRoute
   TrainingsRoute: typeof TrainingsRouteWithChildren
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,10 +254,10 @@ declare module '@tanstack/react-router' {
     }
     '/services/': {
       id: '/services/'
-      path: '/'
+      path: '/services'
       fullPath: '/services/'
       preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof ServicesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/trainings/schedules': {
       id: '/trainings/schedules'
@@ -266,10 +268,10 @@ declare module '@tanstack/react-router' {
     }
     '/services/$slug': {
       id: '/services/$slug'
-      path: '/$slug'
+      path: '/services/$slug'
       fullPath: '/services/$slug'
       preLoaderRoute: typeof ServicesSlugRouteImport
-      parentRoute: typeof ServicesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/about/who-we-work-with': {
       id: '/about/who-we-work-with'
@@ -322,6 +324,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesRoute: IndustriesRoute,
   SustainabilityRoute: SustainabilityRoute,
   TrainingsRoute: TrainingsRouteWithChildren,
+  ServicesSlugRoute: ServicesSlugRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
