@@ -9,15 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TrainingsRouteImport } from './routes/trainings'
+import { Route as SustainabilityRouteImport } from './routes/sustainability'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CertificateCheckRouteImport } from './routes/certificate-check'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TrainingsIndexRouteImport } from './routes/trainings.index'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as TrainingsSchedulesRouteImport } from './routes/trainings.schedules'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AboutWhoWeWorkWithRouteImport } from './routes/about.who-we-work-with'
+import { Route as AboutQualityAndIntegrityRouteImport } from './routes/about.quality-and-integrity'
 
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const TrainingsRoute = TrainingsRouteImport.update({
+  id: '/trainings',
+  path: '/trainings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SustainabilityRoute = SustainabilityRouteImport.update({
+  id: '/sustainability',
+  path: '/sustainability',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -30,6 +43,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificateCheckRoute = CertificateCheckRouteImport.update({
+  id: '/certificate-check',
+  path: '/certificate-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -40,52 +58,156 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrainingsIndexRoute = TrainingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TrainingsRoute,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainingsSchedulesRoute = TrainingsSchedulesRouteImport.update({
+  id: '/schedules',
+  path: '/schedules',
+  getParentRoute: () => TrainingsRoute,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutWhoWeWorkWithRoute = AboutWhoWeWorkWithRouteImport.update({
+  id: '/who-we-work-with',
+  path: '/who-we-work-with',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutQualityAndIntegrityRoute =
+  AboutQualityAndIntegrityRouteImport.update({
+    id: '/quality-and-integrity',
+    path: '/quality-and-integrity',
+    getParentRoute: () => AboutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
+  '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRoute
+  '/sustainability': typeof SustainabilityRoute
+  '/trainings': typeof TrainingsRouteWithChildren
+  '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
+  '/about/who-we-work-with': typeof AboutWhoWeWorkWithRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/services/': typeof ServicesIndexRoute
+  '/trainings/': typeof TrainingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
+  '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRoute
+  '/sustainability': typeof SustainabilityRoute
+  '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
+  '/about/who-we-work-with': typeof AboutWhoWeWorkWithRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/services': typeof ServicesIndexRoute
+  '/trainings': typeof TrainingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
+  '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRoute
+  '/sustainability': typeof SustainabilityRoute
+  '/trainings': typeof TrainingsRouteWithChildren
+  '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
+  '/about/who-we-work-with': typeof AboutWhoWeWorkWithRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/services/': typeof ServicesIndexRoute
+  '/trainings/': typeof TrainingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/industries' | '/services'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/certificate-check'
+    | '/contact'
+    | '/industries'
+    | '/sustainability'
+    | '/trainings'
+    | '/about/quality-and-integrity'
+    | '/about/who-we-work-with'
+    | '/services/$slug'
+    | '/trainings/schedules'
+    | '/services/'
+    | '/trainings/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/industries' | '/services'
-  id: '__root__' | '/' | '/about' | '/contact' | '/industries' | '/services'
+  to:
+    | '/'
+    | '/about'
+    | '/certificate-check'
+    | '/contact'
+    | '/industries'
+    | '/sustainability'
+    | '/about/quality-and-integrity'
+    | '/about/who-we-work-with'
+    | '/services/$slug'
+    | '/trainings/schedules'
+    | '/services'
+    | '/trainings'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/certificate-check'
+    | '/contact'
+    | '/industries'
+    | '/sustainability'
+    | '/trainings'
+    | '/about/quality-and-integrity'
+    | '/about/who-we-work-with'
+    | '/services/$slug'
+    | '/trainings/schedules'
+    | '/services/'
+    | '/trainings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  AboutRoute: typeof AboutRouteWithChildren
+  CertificateCheckRoute: typeof CertificateCheckRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
-  ServicesRoute: typeof ServicesRoute
+  SustainabilityRoute: typeof SustainabilityRoute
+  TrainingsRoute: typeof TrainingsRouteWithChildren
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
+    '/trainings': {
+      id: '/trainings'
+      path: '/trainings'
+      fullPath: '/trainings'
+      preLoaderRoute: typeof TrainingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sustainability': {
+      id: '/sustainability'
+      path: '/sustainability'
+      fullPath: '/sustainability'
+      preLoaderRoute: typeof SustainabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -102,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certificate-check': {
+      id: '/certificate-check'
+      path: '/certificate-check'
+      fullPath: '/certificate-check'
+      preLoaderRoute: typeof CertificateCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -116,16 +245,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trainings/': {
+      id: '/trainings/'
+      path: '/'
+      fullPath: '/trainings/'
+      preLoaderRoute: typeof TrainingsIndexRouteImport
+      parentRoute: typeof TrainingsRoute
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trainings/schedules': {
+      id: '/trainings/schedules'
+      path: '/schedules'
+      fullPath: '/trainings/schedules'
+      preLoaderRoute: typeof TrainingsSchedulesRouteImport
+      parentRoute: typeof TrainingsRoute
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/who-we-work-with': {
+      id: '/about/who-we-work-with'
+      path: '/who-we-work-with'
+      fullPath: '/about/who-we-work-with'
+      preLoaderRoute: typeof AboutWhoWeWorkWithRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/quality-and-integrity': {
+      id: '/about/quality-and-integrity'
+      path: '/quality-and-integrity'
+      fullPath: '/about/quality-and-integrity'
+      preLoaderRoute: typeof AboutQualityAndIntegrityRouteImport
+      parentRoute: typeof AboutRoute
+    }
   }
 }
 
+interface AboutRouteChildren {
+  AboutQualityAndIntegrityRoute: typeof AboutQualityAndIntegrityRoute
+  AboutWhoWeWorkWithRoute: typeof AboutWhoWeWorkWithRoute
+}
+
+const AboutRouteChildren: AboutRouteChildren = {
+  AboutQualityAndIntegrityRoute: AboutQualityAndIntegrityRoute,
+  AboutWhoWeWorkWithRoute: AboutWhoWeWorkWithRoute,
+}
+
+const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
+
+interface TrainingsRouteChildren {
+  TrainingsSchedulesRoute: typeof TrainingsSchedulesRoute
+  TrainingsIndexRoute: typeof TrainingsIndexRoute
+}
+
+const TrainingsRouteChildren: TrainingsRouteChildren = {
+  TrainingsSchedulesRoute: TrainingsSchedulesRoute,
+  TrainingsIndexRoute: TrainingsIndexRoute,
+}
+
+const TrainingsRouteWithChildren = TrainingsRoute._addFileChildren(
+  TrainingsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  AboutRoute: AboutRouteWithChildren,
+  CertificateCheckRoute: CertificateCheckRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
-  ServicesRoute: ServicesRoute,
+  SustainabilityRoute: SustainabilityRoute,
+  TrainingsRoute: TrainingsRouteWithChildren,
+  ServicesSlugRoute: ServicesSlugRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

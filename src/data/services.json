@@ -1,0 +1,107 @@
+{
+  "categories": [
+    {
+      "slug": "assessment-and-certification",
+      "title": "Assessment and Certification",
+      "tagline": "Independent audits and ISO certifications recognised by global brands.",
+      "description": "Our team of certified lead auditors delivers second-party social compliance audits and accredited management system certification — giving your organisation an externally verified seal of conformance.",
+      "icon": "ShieldCheck",
+      "items": [
+        { "name": "SMETA 4-Pillar Audit", "summary": "Sedex Members Ethical Trade Audit covering labour, H&S, environment and ethics." },
+        { "name": "BSCI Audit", "summary": "Business Social Compliance Initiative monitoring across the supply chain." },
+        { "name": "SLCP Verification", "summary": "Social & Labor Convergence Program — converged assessment framework." },
+        { "name": "ISO 9001:2015", "summary": "Quality Management System certification for process consistency." },
+        { "name": "ISO 14001:2015", "summary": "Environmental Management System certification." },
+        { "name": "ISO 45001:2018", "summary": "Occupational Health & Safety Management System." },
+        { "name": "ISO 27001:2022", "summary": "Information Security Management System." },
+        { "name": "C-TPAT Security Audit", "summary": "Customs-Trade Partnership Against Terrorism supply-chain security." }
+      ]
+    },
+    {
+      "slug": "advisory",
+      "title": "Advisory",
+      "tagline": "Strategic ESG, compliance and supply-chain advisory from senior practitioners.",
+      "description": "From gap analyses to remediation roadmaps, our advisory practice partners with leadership teams to translate ESG ambition into operational reality.",
+      "icon": "Lightbulb",
+      "items": [
+        { "name": "ESG Strategy & Roadmap", "summary": "Materiality-led roadmap aligned with investor and regulator expectations." },
+        { "name": "Supply-Chain Due Diligence", "summary": "Risk mapping and tier-N traceability programs." },
+        { "name": "Pre-Audit Gap Analysis", "summary": "Diagnostic assessments before SMETA, BSCI, Higg or buyer audits." },
+        { "name": "Code of Conduct Implementation", "summary": "Operationalising buyer and brand codes across factories." },
+        { "name": "Human Rights Due Diligence", "summary": "UNGP and OECD-aligned HRDD programs." }
+      ]
+    },
+    {
+      "slug": "sustainability-report-and-sbti",
+      "title": "Sustainability Report & SBTi",
+      "tagline": "GRI, SASB and Science-Based Targets — disclosure that builds trust.",
+      "description": "We help companies measure, document and disclose ESG performance against globally recognised frameworks, and align climate ambition with the Science-Based Targets initiative.",
+      "icon": "FileBarChart",
+      "items": [
+        { "name": "GRI Standards Reporting", "summary": "Materiality-led reports meeting the latest GRI universal standards." },
+        { "name": "SASB / IFRS S1-S2", "summary": "Investor-grade climate and sustainability disclosure." },
+        { "name": "GHG Inventory (Scope 1/2/3)", "summary": "ISO 14064 / GHG Protocol-aligned carbon footprint." },
+        { "name": "SBTi Target Setting", "summary": "Near-term and Net-Zero targets validated by the Science-Based Targets initiative." },
+        { "name": "CDP Climate & Water Disclosure", "summary": "End-to-end CDP response preparation." },
+        { "name": "TCFD / ISSB Alignment", "summary": "Climate-related financial disclosure roadmaps." }
+      ]
+    },
+    {
+      "slug": "environmental-solution",
+      "title": "Environmental Solution",
+      "tagline": "Practical environmental engineering for resource-efficient operations.",
+      "description": "From ETP optimisation to chemical management and water stewardship, our environmental specialists help facilities cut impact and cost in tandem.",
+      "icon": "Leaf",
+      "items": [
+        { "name": "Higg FEM Verification", "summary": "Sustainable Apparel Coalition Facility Environmental Module." },
+        { "name": "ZDHC Wastewater Testing", "summary": "Zero Discharge of Hazardous Chemicals programme support." },
+        { "name": "ETP / WTP Audit & Optimisation", "summary": "Effluent and water treatment plant performance reviews." },
+        { "name": "Chemical Management (CMS)", "summary": "Inventory, MSDS, MRSL conformance and storage audits." },
+        { "name": "Energy & GHG Audit", "summary": "Identify reduction opportunities across thermal and electrical loads." },
+        { "name": "Environmental Impact Assessment", "summary": "EIA / IEE preparation for regulatory submission." }
+      ]
+    },
+    {
+      "slug": "training-and-capacity-building",
+      "title": "Training & Capacity Building",
+      "tagline": "18,000+ workers trained across 400+ factories.",
+      "description": "From shop-floor workers to senior leadership, our trainers deliver workshops that embed sustainability, safety and compliance into daily operations.",
+      "icon": "GraduationCap",
+      "items": [
+        { "name": "Lead Auditor Courses", "summary": "ISO 9001 / 14001 / 45001 / 27001 lead-auditor certification." },
+        { "name": "Worker Awareness Programs", "summary": "Rights, grievance, anti-harassment and PPE training." },
+        { "name": "Fire, Electrical & Building Safety", "summary": "RSC / Accord-aligned safety training." },
+        { "name": "Sustainability Leadership", "summary": "Executive workshops on ESG strategy and climate." },
+        { "name": "Custom In-house Programs", "summary": "Tailored curricula delivered on-site or virtually." }
+      ]
+    },
+    {
+      "slug": "finance-tax-and-corporate-services",
+      "title": "Finance, Tax & Corporate Services",
+      "tagline": "Compliance, tax and corporate secretarial services for growing companies.",
+      "description": "Our chartered professionals support clients with statutory audits, tax planning and end-to-end company secretarial services across Bangladesh and the region.",
+      "icon": "Calculator",
+      "items": [
+        { "name": "Statutory & Internal Audit", "summary": "ISA-aligned external and internal audit engagements." },
+        { "name": "Income Tax & VAT Advisory", "summary": "Filing, planning and litigation support." },
+        { "name": "Transfer Pricing", "summary": "Documentation and benchmarking for multinationals." },
+        { "name": "Company Incorporation", "summary": "RJSC, BIDA and BEPZA registration support." },
+        { "name": "Payroll & Bookkeeping", "summary": "Outsourced finance operations for SMEs." }
+      ]
+    },
+    {
+      "slug": "it-and-software-service",
+      "title": "IT & Software Service",
+      "tagline": "Compliance, ESG and audit-management software, custom-built.",
+      "description": "We design and deliver digital platforms that streamline ESG data collection, audit management and supplier engagement.",
+      "icon": "Cpu",
+      "items": [
+        { "name": "ESG Data Management Platform", "summary": "Centralised metric capture, validation and reporting." },
+        { "name": "Audit Management System", "summary": "Workflow, CAPA tracking and supplier portal." },
+        { "name": "Supplier Onboarding Portal", "summary": "Digital due diligence and documentation." },
+        { "name": "Custom Web & Mobile Apps", "summary": "Bespoke development for compliance use-cases." },
+        { "name": "Cloud & DevOps", "summary": "Infrastructure, CI/CD and managed services." }
+      ]
+    }
+  ]
+}

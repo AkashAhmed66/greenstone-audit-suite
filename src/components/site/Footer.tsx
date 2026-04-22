@@ -33,7 +33,9 @@ export function Footer() {
               {[
                 { to: "/about", label: "About NBM" },
                 { to: "/services", label: "Our Services" },
-                { to: "/industries", label: "Industries" },
+                { to: "/trainings", label: "Trainings" },
+                { to: "/certificate-check", label: "Certificate Check" },
+                { to: "/sustainability", label: "Sustainability" },
                 { to: "/contact", label: "Contact" },
               ].map((l) => (
                 <li key={l.to}>

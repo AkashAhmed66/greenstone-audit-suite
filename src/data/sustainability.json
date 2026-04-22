@@ -1,0 +1,39 @@
+{
+  "intro": {
+    "headline": "Sustainability is not a department — it is the business.",
+    "body": "We measure, disclose and continuously improve the impact of our own operations and those of our clients. This page summarises the frameworks we work to, the commitments we have made, and the impact our practice has helped create."
+  },
+  "commitments": [
+    { "title": "Net-Zero by 2045", "body": "Aligned with SBTi 1.5°C pathway across Scope 1, 2 and material Scope 3 categories." },
+    { "title": "100% Renewable Operations by 2030", "body": "Transitioning offices and training centres to certified renewable electricity." },
+    { "title": "Living-Wage Advocacy", "body": "Embedding living-wage benchmarks into every social audit we deliver." },
+    { "title": "Gender Equity", "body": "50% women in field-audit teams and leadership by 2027." }
+  ],
+  "frameworks": [
+    "GRI Standards 2021",
+    "SASB / IFRS S1-S2",
+    "TCFD",
+    "Science-Based Targets initiative",
+    "UN Global Compact",
+    "OECD Due Diligence Guidance"
+  ],
+  "sdgs": [
+    { "code": "SDG 5", "title": "Gender Equality" },
+    { "code": "SDG 6", "title": "Clean Water & Sanitation" },
+    { "code": "SDG 8", "title": "Decent Work & Economic Growth" },
+    { "code": "SDG 12", "title": "Responsible Consumption" },
+    { "code": "SDG 13", "title": "Climate Action" },
+    { "code": "SDG 17", "title": "Partnerships for the Goals" }
+  ],
+  "impact": [
+    { "value": "18,400+", "label": "Workers trained on rights & safety" },
+    { "value": "412", "label": "Factories supported" },
+    { "value": "2.4M tCO₂e", "label": "Emissions inventoried for clients" },
+    { "value": "94%", "label": "Audit findings closed within 90 days" }
+  ],
+  "reports": [
+    { "title": "NBM Sustainability Report 2024", "year": "2024", "summary": "Annual GRI-aligned report covering FY2024 performance.", "size": "4.2 MB" },
+    { "title": "Climate & Carbon Disclosure 2024", "year": "2024", "summary": "Scope 1, 2 and 3 GHG inventory and SBTi progress.", "size": "1.8 MB" },
+    { "title": "Sustainability Report 2023", "year": "2023", "summary": "Baseline year disclosure and materiality assessment.", "size": "3.6 MB" }
+  ]
+}
