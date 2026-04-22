@@ -1,0 +1,136 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Lightbulb,
+  FileBarChart,
+  Leaf,
+  GraduationCap,
+  Calculator,
+  Cpu,
+  type LucideIcon,
+} from "lucide-react";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { Button } from "@/components/ui/button";
+import { api, type ServiceCategory } from "@/lib/api";
+
+const ICONS: Record<string, LucideIcon> = {
+  ShieldCheck,
+  Lightbulb,
+  FileBarChart,
+  Leaf,
+  GraduationCap,
+  Calculator,
+  Cpu,
+};
+
+export const Route = createFileRoute("/services/")({
+  loader: (): Promise<ServiceCategory[]> => api.getServiceCategories(),
+  head: () => ({
+    meta: [
+      { title: "Services — Audit, Advisory, Sustainability & Training | NBM International" },
+      {
+        name: "description",
+        content:
+          "Seven practice areas: assessment & certification, advisory, sustainability reporting & SBTi, environmental, training, finance and IT.",
+      },
+      { property: "og:title", content: "NBM Services — End-to-end ESG Assurance" },
+      {
+        property: "og:description",
+        content:
+          "From ISO certification to SBTi target setting and capacity building — one partner for your ESG journey.",
+      },
+    ],
+  }),
+  errorComponent: ({ error }) => (
+    <div className="container-edge pt-40 pb-24">
+      <h1 className="font-display text-3xl text-forest-deep">Could not load services</h1>
+      <p className="mt-3 text-foreground/70">{error.message}</p>
+    </div>
+  ),
+  component: ServicesPage,
+});
+
+function ServicesPage() {
+  const categories = Route.useLoaderData();
+
+  return (
+    <>
+      <section className="pt-40 pb-16 md:pt-48 md:pb-24 bg-sand/40">
+        <div className="container-edge max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-clay">Our services</p>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl text-forest-deep leading-[1.02] text-balance">
+            One partner. <em className="not-italic italic text-clay">Seven practices.</em> Every step of the ESG journey.
+          </h1>
+          <p className="mt-7 max-w-2xl text-lg text-foreground/70 leading-relaxed text-pretty">
+            From compliance audits to SBTi target setting and bespoke software, NBM delivers end-to-end
+            assurance and advisory that helps you meet — and exceed — global standards.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28">
+        <div className="container-edge">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {categories.map((c, i) => {
+              const Icon = ICONS[c.icon] ?? ShieldCheck;
+              return (
+                <motion.article
+                  key={c.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ delay: i * 0.05, duration: 0.5 }}
+                  className="group flex flex-col rounded-2xl border border-border/60 bg-card p-7 hover-lift"
+                >
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-forest-deep/5 text-forest-deep group-hover:bg-forest-deep group-hover:text-cream transition-colors">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-2xl text-forest-deep leading-tight">{c.title}</h3>
+                  <p className="mt-3 text-sm text-foreground/65 leading-relaxed flex-1">{c.tagline}</p>
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: c.slug }}
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-forest-deep group-hover:text-clay transition-colors"
+                  >
+                    Explore practice <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28 bg-sand/40">
+        <div className="container-edge">
+          <SectionHeading
+            eyebrow="Our process"
+            title={<>A simple, <em className="font-display italic text-clay">rigorous</em> path to assurance.</>}
+            align="center"
+          />
+          <div className="mt-14 grid gap-6 md:grid-cols-4">
+            {[
+              { n: "01", t: "Discover", d: "We map your standards, scope and stakeholder expectations." },
+              { n: "02", t: "Plan", d: "A tailored roadmap with clear milestones and accountabilities." },
+              { n: "03", t: "Assess", d: "On-site and off-site evaluation by certified senior auditors." },
+              { n: "04", t: "Deliver", d: "Actionable reports, certificates and continuous-improvement plans." },
+            ].map((p) => (
+              <div key={p.n} className="bg-cream rounded-2xl p-7 hover-lift">
+                <p className="font-display text-3xl text-clay">{p.n}</p>
+                <h3 className="mt-3 font-display text-xl text-forest-deep">{p.t}</h3>
+                <p className="mt-2 text-sm text-foreground/65 leading-relaxed">{p.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Button asChild className="rounded-full bg-forest-deep text-cream hover:bg-forest h-12 px-7">
+              <Link to="/contact">Request a proposal <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
