@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrainingsRouteImport } from './routes/trainings'
 import { Route as SustainabilityRouteImport } from './routes/sustainability'
-import { Route as ServicesRouteImport } from './routes/services'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CertificateCheckRouteImport } from './routes/certificate-check'
@@ -32,11 +31,6 @@ const TrainingsRoute = TrainingsRouteImport.update({
 const SustainabilityRoute = SustainabilityRouteImport.update({
   id: '/sustainability',
   path: '/sustainability',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -102,7 +96,6 @@ export interface FileRoutesByFullPath {
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRouteWithChildren
   '/sustainability': typeof SustainabilityRoute
   '/trainings': typeof TrainingsRouteWithChildren
   '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
@@ -133,7 +126,6 @@ export interface FileRoutesById {
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRouteWithChildren
   '/sustainability': typeof SustainabilityRoute
   '/trainings': typeof TrainingsRouteWithChildren
   '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
@@ -151,7 +143,6 @@ export interface FileRouteTypes {
     | '/certificate-check'
     | '/contact'
     | '/industries'
-    | '/services'
     | '/sustainability'
     | '/trainings'
     | '/about/quality-and-integrity'
@@ -181,7 +172,6 @@ export interface FileRouteTypes {
     | '/certificate-check'
     | '/contact'
     | '/industries'
-    | '/services'
     | '/sustainability'
     | '/trainings'
     | '/about/quality-and-integrity'
@@ -198,7 +188,6 @@ export interface RootRouteChildren {
   CertificateCheckRoute: typeof CertificateCheckRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
-  ServicesRoute: typeof ServicesRouteWithChildren
   SustainabilityRoute: typeof SustainabilityRoute
   TrainingsRoute: typeof TrainingsRouteWithChildren
 }
@@ -217,13 +206,6 @@ declare module '@tanstack/react-router' {
       path: '/sustainability'
       fullPath: '/sustainability'
       preLoaderRoute: typeof SustainabilityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -318,20 +300,6 @@ const AboutRouteChildren: AboutRouteChildren = {
 
 const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
 
-interface ServicesRouteChildren {
-  ServicesSlugRoute: typeof ServicesSlugRoute
-  ServicesIndexRoute: typeof ServicesIndexRoute
-}
-
-const ServicesRouteChildren: ServicesRouteChildren = {
-  ServicesSlugRoute: ServicesSlugRoute,
-  ServicesIndexRoute: ServicesIndexRoute,
-}
-
-const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
-  ServicesRouteChildren,
-)
-
 interface TrainingsRouteChildren {
   TrainingsSchedulesRoute: typeof TrainingsSchedulesRoute
   TrainingsIndexRoute: typeof TrainingsIndexRoute
@@ -352,7 +320,6 @@ const rootRouteChildren: RootRouteChildren = {
   CertificateCheckRoute: CertificateCheckRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
-  ServicesRoute: ServicesRouteWithChildren,
   SustainabilityRoute: SustainabilityRoute,
   TrainingsRoute: TrainingsRouteWithChildren,
 }

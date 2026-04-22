@@ -14,7 +14,7 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "audit-and-verification",
+    slug: "assessment-and-certification",
     title: "Audit & Verification",
     short:
       "Independent compliance audits across social, environmental, technical and security domains.",
@@ -29,7 +29,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "management-system-certification",
+    slug: "advisory",
     title: "Management System Certification",
     short:
       "ISO certification programs that elevate process quality, safety and environmental performance.",
@@ -44,7 +44,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "sustainability-reporting",
+    slug: "sustainability-report-and-sbti",
     title: "Sustainability Reporting",
     short:
       "GRI, SASB and ESG-aligned reporting that turns disclosure into competitive advantage.",

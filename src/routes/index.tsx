@@ -210,8 +210,8 @@ function HomePage() {
                     <h3 className="mt-3 font-display text-2xl md:text-3xl text-forest-deep">{s.title}</h3>
                     <p className="mt-3 text-foreground/70 leading-relaxed text-pretty">{s.short}</p>
                     <Link
-                      to="/services"
-                      hash={s.slug}
+                      to="/services/$slug"
+                      params={{ slug: s.slug }}
                       className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-forest-deep group-hover:text-clay transition-colors"
                     >
                       Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
