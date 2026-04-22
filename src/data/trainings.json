@@ -1,0 +1,67 @@
+{
+  "courses": [
+    {
+      "slug": "iso-9001-lead-auditor",
+      "title": "ISO 9001:2015 Lead Auditor",
+      "category": "Management Systems",
+      "duration": "5 days",
+      "level": "Advanced",
+      "format": "Classroom + Practical",
+      "summary": "IRCA-aligned lead auditor course preparing professionals to plan, conduct and report on QMS audits."
+    },
+    {
+      "slug": "iso-14001-lead-auditor",
+      "title": "ISO 14001:2015 Lead Auditor",
+      "category": "Environment",
+      "duration": "5 days",
+      "level": "Advanced",
+      "format": "Classroom",
+      "summary": "Lead-auditor competence for Environmental Management Systems."
+    },
+    {
+      "slug": "iso-45001-internal-auditor",
+      "title": "ISO 45001:2018 Internal Auditor",
+      "category": "Health & Safety",
+      "duration": "2 days",
+      "level": "Intermediate",
+      "format": "Hybrid",
+      "summary": "Internal audit competence for Occupational Health & Safety Management Systems."
+    },
+    {
+      "slug": "social-compliance-foundation",
+      "title": "Social Compliance Foundation",
+      "category": "Social",
+      "duration": "3 days",
+      "level": "Foundation",
+      "format": "Classroom",
+      "summary": "Overview of SMETA, BSCI and SLCP frameworks for compliance officers."
+    },
+    {
+      "slug": "ghg-accounting-scope-3",
+      "title": "GHG Accounting — Scope 3",
+      "category": "Climate",
+      "duration": "2 days",
+      "level": "Intermediate",
+      "format": "Virtual live",
+      "summary": "GHG Protocol Scope 3 categories, calculation methods and reporting."
+    },
+    {
+      "slug": "sbti-target-setting",
+      "title": "SBTi Target Setting Workshop",
+      "category": "Climate",
+      "duration": "1 day",
+      "level": "Executive",
+      "format": "Workshop",
+      "summary": "Hands-on workshop to set near-term and Net-Zero targets aligned with SBTi criteria." 
+    }
+  ],
+  "schedules": [
+    { "id": "TS-2025-001", "courseSlug": "iso-9001-lead-auditor", "courseTitle": "ISO 9001:2015 Lead Auditor", "startDate": "2025-05-12", "endDate": "2025-05-16", "city": "Dhaka", "venue": "NBM Training Centre, Uttara", "seats": 18, "fee": "USD 850", "status": "Open" },
+    { "id": "TS-2025-002", "courseSlug": "iso-14001-lead-auditor", "courseTitle": "ISO 14001:2015 Lead Auditor", "startDate": "2025-05-26", "endDate": "2025-05-30", "city": "Chattogram", "venue": "Radisson Blu Bay View", "seats": 20, "fee": "USD 850", "status": "Open" },
+    { "id": "TS-2025-003", "courseSlug": "iso-45001-internal-auditor", "courseTitle": "ISO 45001:2018 Internal Auditor", "startDate": "2025-06-09", "endDate": "2025-06-10", "city": "Dhaka", "venue": "NBM Training Centre, Uttara", "seats": 25, "fee": "USD 320", "status": "Filling fast" },
+    { "id": "TS-2025-004", "courseSlug": "social-compliance-foundation", "courseTitle": "Social Compliance Foundation", "startDate": "2025-06-23", "endDate": "2025-06-25", "city": "Colombo", "venue": "Cinnamon Grand Colombo", "seats": 22, "fee": "USD 540", "status": "Open" },
+    { "id": "TS-2025-005", "courseSlug": "ghg-accounting-scope-3", "courseTitle": "GHG Accounting — Scope 3", "startDate": "2025-07-07", "endDate": "2025-07-08", "city": "Online", "venue": "Virtual (Zoom)", "seats": 40, "fee": "USD 280", "status": "Open" },
+    { "id": "TS-2025-006", "courseSlug": "sbti-target-setting", "courseTitle": "SBTi Target Setting Workshop", "startDate": "2025-07-21", "endDate": "2025-07-21", "city": "Dhaka", "venue": "Le Méridien Dhaka", "seats": 30, "fee": "USD 220", "status": "Open" },
+    { "id": "TS-2025-007", "courseSlug": "iso-9001-lead-auditor", "courseTitle": "ISO 9001:2015 Lead Auditor", "startDate": "2025-08-04", "endDate": "2025-08-08", "city": "Ho Chi Minh City", "venue": "Sheraton Saigon", "seats": 18, "fee": "USD 950", "status": "Open" }
+  ]
+}

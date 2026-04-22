@@ -1,0 +1,64 @@
+{
+  "certificates": [
+    {
+      "id": "NBM-ISO9001-2024-0142",
+      "holder": "Apex Textile Mills Ltd.",
+      "standard": "ISO 9001:2015 — Quality Management System",
+      "scope": "Manufacture and export of knit and woven garments.",
+      "issuedOn": "2024-03-12",
+      "expiresOn": "2027-03-11",
+      "status": "Valid",
+      "country": "Bangladesh"
+    },
+    {
+      "id": "NBM-ISO14001-2024-0091",
+      "holder": "Greenleaf Apparels Ltd.",
+      "standard": "ISO 14001:2015 — Environmental Management System",
+      "scope": "Knit composite garment manufacturing.",
+      "issuedOn": "2024-06-02",
+      "expiresOn": "2027-06-01",
+      "status": "Valid",
+      "country": "Bangladesh"
+    },
+    {
+      "id": "NBM-ISO45001-2023-0312",
+      "holder": "Sunrise Industries Pvt. Ltd.",
+      "standard": "ISO 45001:2018 — Occupational H&S",
+      "scope": "Footwear manufacturing facility.",
+      "issuedOn": "2023-11-18",
+      "expiresOn": "2026-11-17",
+      "status": "Valid",
+      "country": "India"
+    },
+    {
+      "id": "NBM-SMETA-2024-0455",
+      "holder": "Cotton Crest Ltd.",
+      "standard": "SMETA 4-Pillar Audit",
+      "scope": "Woven garments unit, 3,200 workers.",
+      "issuedOn": "2024-08-22",
+      "expiresOn": "2025-08-21",
+      "status": "Valid",
+      "country": "Bangladesh"
+    },
+    {
+      "id": "NBM-ISO27001-2024-0027",
+      "holder": "Datapeak Technologies Ltd.",
+      "standard": "ISO 27001:2022 — Information Security",
+      "scope": "Software development and managed services.",
+      "issuedOn": "2024-01-08",
+      "expiresOn": "2027-01-07",
+      "status": "Valid",
+      "country": "Bangladesh"
+    },
+    {
+      "id": "NBM-BSCI-2023-0708",
+      "holder": "Pacific Knit Composite Ltd.",
+      "standard": "BSCI Audit",
+      "scope": "Knit garments and dyeing.",
+      "issuedOn": "2023-09-14",
+      "expiresOn": "2024-09-13",
+      "status": "Expired",
+      "country": "Bangladesh"
+    }
+  ]
+}
