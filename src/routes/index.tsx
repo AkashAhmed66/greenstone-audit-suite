@@ -1,26 +1,302 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Leaf,
+  GraduationCap,
+  FileBarChart,
+  Globe2,
+  Users,
+  Building2,
+  CheckCircle2,
+} from "lucide-react";
+import heroImg from "@/assets/hero-forest.jpg";
+import aboutImg from "@/assets/about-sapling.jpg";
+import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { services } from "@/components/site/services-data";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "NBM International — ESG Audit, Certification & Sustainability" },
+      {
+        name: "description",
+        content:
+          "Independent ESG assurance across South & Southeast Asia — audit, certification, sustainability reporting and training that drive positive impact.",
+      },
+      { property: "og:title", content: "NBM International — ESG Assurance Partner" },
+      {
+        property: "og:description",
+        content:
+          "Audit, verification, certification and sustainability services trusted by global brands and retailers.",
+      },
+    ],
+  }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+const stats = [
+  { value: "9+", label: "Years of practice" },
+  { value: "7", label: "Countries served" },
+  { value: "400+", label: "Factories trained" },
+  { value: "18k+", label: "Workers trained" },
+];
 
-function Index() {
-  return <PlaceholderIndex />;
+const whyChoose = [
+  { icon: ShieldCheck, title: "Competent Audit Team", text: "Certified auditors with deep cross-standard expertise." },
+  { icon: Users, title: "Senior Consultants", text: "Hands-on guidance from seasoned management practitioners." },
+  { icon: GraduationCap, title: "Skilled Trainers", text: "18,000+ workers trained across 400+ facilities." },
+  { icon: Building2, title: "Legal Advisors", text: "Labour, company, environmental and tax law support." },
+  { icon: Globe2, title: "24/7 Support", text: "Always-on technical help for stakeholders, anywhere." },
+  { icon: Leaf, title: "Independent & Impartial", text: "Transparent, conflict-free assurance you can trust." },
+];
+
+function HomePage() {
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative min-h-[100svh] flex items-end overflow-hidden">
+        <img
+          src={heroImg}
+          alt="Aerial view of forest meeting farmland at dawn"
+          className="absolute inset-0 h-full w-full object-cover"
+          width={1920}
+          height={1280}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/40 via-forest-deep/30 to-forest-deep/85" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
+
+        <div className="container-edge relative pb-20 pt-40 md:pb-28">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            className="max-w-4xl"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-cream/30 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-cream/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-leaf animate-pulse" />
+              ESG Assurance Partner — Since 2016
+            </span>
+            <h1 className="mt-6 font-display text-cream text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] text-balance">
+              Sustainability is the
+              <span className="italic text-leaf"> future </span>
+              we audit into being.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg md:text-xl text-cream/80 leading-relaxed text-pretty">
+              NBM International is an independent audit, inspection and certification company in
+              the ESG domain — helping brands and supply chains turn responsibility into measurable
+              progress.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="rounded-full bg-cream text-forest-deep hover:bg-leaf hover:text-forest-deep h-12 px-7 text-base">
+                <Link to="/contact">
+                  Request a quote <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="rounded-full border-cream/40 bg-transparent text-cream hover:bg-cream/10 hover:text-cream h-12 px-7 text-base">
+                <Link to="/services">Explore services</Link>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* MARQUEE / TRUST */}
+      <section className="bg-forest-deep text-cream/70 border-y border-cream/10 overflow-hidden">
+        <div className="flex whitespace-nowrap py-5 marquee">
+          {Array.from({ length: 2 }).map((_, k) => (
+            <div key={k} className="flex shrink-0 items-center gap-12 px-6 text-xs uppercase tracking-[0.3em]">
+              {["GRI Standards", "ISO 9001", "SMETA", "BSCI", "ISO 14001", "SLCP", "ISO 45001", "C-TPAT", "SASB", "ISO 27001"].map((t) => (
+                <span key={t} className="flex items-center gap-12">
+                  {t}
+                  <span className="h-1 w-1 rounded-full bg-leaf" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* INTRO / ABOUT */}
+      <section className="py-24 md:py-32">
+        <div className="container-edge grid gap-14 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-5 relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8 }}
+              className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-elegant"
+            >
+              <img
+                src={aboutImg}
+                alt="Hands holding a young sapling"
+                className="h-full w-full object-cover"
+                loading="lazy"
+                width={1280}
+                height={1280}
+              />
+            </motion.div>
+            <div className="absolute -bottom-6 -right-4 md:right-10 bg-cream rounded-2xl shadow-elegant p-6 max-w-[240px]">
+              <p className="font-display text-4xl text-forest-deep">11+</p>
+              <p className="mt-1 text-sm text-foreground/70">Corporate clients trust NBM as a due-diligence partner.</p>
+            </div>
+          </div>
+          <div className="lg:col-span-7 lg:pl-10">
+            <SectionHeading
+              eyebrow="Welcome to NBM International"
+              title={<>Moving together to <em className="not-italic font-display italic text-clay">shape the world</em>.</>}
+              description="Founded in 2016 and incorporated in 2023, NBM International is headquartered in Dhaka, Bangladesh. Our team of 20+ industry experts supports clients across more than seven countries — building transparent, reliable, ESG-competitive supply chains."
+            />
+            <div className="mt-8 grid grid-cols-2 gap-6">
+              {stats.map((s) => (
+                <div key={s.label} className="border-l-2 border-clay pl-4">
+                  <p className="font-display text-4xl text-forest-deep">{s.value}</p>
+                  <p className="mt-1 text-sm text-foreground/65">{s.label}</p>
+                </div>
+              ))}
+            </div>
+            <Button asChild variant="link" className="mt-8 px-0 text-forest-deep hover:text-clay text-base">
+              <Link to="/about">
+                Read our full story <ArrowRight className="ml-1 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="py-24 md:py-32 bg-sand/40">
+        <div className="container-edge">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+            <SectionHeading
+              eyebrow="What we do"
+              title={<>One-stop services that <em className="font-display italic text-clay">drive impact</em>.</>}
+            />
+            <Button asChild variant="outline" className="rounded-full border-forest-deep/30 self-start md:self-end">
+              <Link to="/services">All services <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {services.map((s, i) => {
+              const Icon = [ShieldCheck, FileBarChart, Leaf, GraduationCap][i];
+              return (
+                <motion.div
+                  key={s.slug}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ delay: i * 0.08, duration: 0.6 }}
+                  className="group relative overflow-hidden rounded-2xl bg-card hover-lift"
+                >
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      width={1280}
+                      height={960}
+                    />
+                  </div>
+                  <div className="p-7">
+                    <div className="flex items-center gap-3 text-clay">
+                      <Icon className="h-5 w-5" />
+                      <span className="text-xs uppercase tracking-[0.2em]">Service 0{i + 1}</span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl md:text-3xl text-forest-deep">{s.title}</h3>
+                    <p className="mt-3 text-foreground/70 leading-relaxed text-pretty">{s.short}</p>
+                    <Link
+                      to="/services"
+                      hash={s.slug}
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-forest-deep group-hover:text-clay transition-colors"
+                    >
+                      Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE */}
+      <section className="py-24 md:py-32">
+        <div className="container-edge">
+          <SectionHeading
+            eyebrow="Why choose NBM"
+            title={<>Independent. Experienced. <em className="font-display italic text-clay">Always available.</em></>}
+            align="center"
+          />
+          <div className="mt-16 grid gap-px bg-border rounded-2xl overflow-hidden md:grid-cols-2 lg:grid-cols-3">
+            {whyChoose.map((w) => (
+              <div key={w.title} className="bg-cream p-8 hover:bg-sand/50 transition-colors">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest-deep/5 text-forest-deep">
+                  <w.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 font-display text-xl text-forest-deep">{w.title}</h3>
+                <p className="mt-2 text-sm text-foreground/65 leading-relaxed">{w.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* QUOTE */}
+      <section className="py-24 md:py-32 bg-forest-deep text-cream relative overflow-hidden">
+        <div className="absolute inset-0 bg-noise opacity-30" />
+        <div className="container-edge relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <Leaf className="mx-auto h-10 w-10 text-leaf" />
+            <p className="mt-8 font-display text-3xl md:text-5xl leading-[1.15] text-balance">
+              “Sustainability is the ability to meet the needs of the present
+              <span className="italic text-leaf"> without compromising </span>
+              the ability of future generations to meet their own.”
+            </p>
+            <p className="mt-8 text-sm uppercase tracking-[0.3em] text-cream/60">— NBM International Ltd.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 md:py-32">
+        <div className="container-edge">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-forest text-cream p-10 md:p-16 shadow-elegant">
+            <div className="absolute inset-0 bg-noise opacity-25" />
+            <div className="relative grid gap-10 md:grid-cols-2 items-center">
+              <div>
+                <h2 className="font-display text-4xl md:text-5xl leading-tight text-balance">
+                  Ready to make compliance your competitive edge?
+                </h2>
+                <p className="mt-5 text-cream/75 text-lg leading-relaxed">
+                  Talk to our team about audits, certification or a tailored sustainability roadmap.
+                </p>
+              </div>
+              <div className="md:justify-self-end space-y-3">
+                {[
+                  "Free initial consultation",
+                  "Quote within 24 hours",
+                  "Dedicated account manager",
+                ].map((t) => (
+                  <div key={t} className="flex items-center gap-3 text-cream/90">
+                    <CheckCircle2 className="h-5 w-5 text-leaf" />
+                    <span>{t}</span>
+                  </div>
+                ))}
+                <Button asChild size="lg" className="mt-6 rounded-full bg-cream text-forest-deep hover:bg-leaf h-12 px-7">
+                  <Link to="/contact">
+                    Get in touch <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }
