@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Search, ShieldCheck, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, ExternalLink, FileCheck2, Loader2, ShieldCheck } from "lucide-react";
 import heroImg from "@/assets/hero-forest.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { api, type Certificate } from "@/lib/api";
 
 export const Route = createFileRoute("/certificate-check")({
   head: () => ({
@@ -27,19 +26,43 @@ export const Route = createFileRoute("/certificate-check")({
 });
 
 function CertificateCheckPage() {
-  const [id, setId] = useState("");
+  const [certificateType, setCertificateType] = useState("");
+  const [certificateNumber, setCertificateNumber] = useState("");
+  const [certificateUrl, setCertificateUrl] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<Certificate | null>(null);
+  const [notFound, setNotFound] = useState(false);
   const [searched, setSearched] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!id.trim()) return;
-    setLoading(true);
+    if (!certificateType || !certificateNumber.trim()) {
+      setSearched(false);
+      setCertificateUrl("");
+      setNotFound(false);
+      return;
+    }
+
+    const fileName = `${certificateType} ${certificateNumber.trim()}.pdf`;
+    const rawUrl = `https://portal.nbm-intl.com/storage/certificates/${fileName}`;
+    const url = encodeURI(rawUrl);
+
     setSearched(true);
-    const data = await api.verifyCertificate(id);
-    setResult(data);
-    setLoading(false);
+    setLoading(true);
+    setNotFound(false);
+    setCertificateUrl("");
+
+    try {
+      const response = await fetch(url, { method: "HEAD" });
+      if (response.ok) {
+        setCertificateUrl(url);
+      } else {
+        setNotFound(true);
+      }
+    } catch {
+      setNotFound(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -54,8 +77,8 @@ function CertificateCheckPage() {
             Certificate <em className="not-italic italic text-leaf">authenticity</em> check.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-cream/80 leading-relaxed">
-            Enter the certificate ID printed on your NBM-issued certificate to verify its status,
-            scope and validity in real time.
+            Select the certificate type and enter certificate number to load the official
+            certificate document directly from the NBM portal.
           </p>
         </div>
       </section>
@@ -66,46 +89,112 @@ function CertificateCheckPage() {
             onSubmit={submit}
             className="rounded-3xl bg-card border border-border/60 p-6 md:p-8 shadow-soft"
           >
-            <label htmlFor="certId" className="text-xs uppercase tracking-[0.3em] text-clay">
-              Certificate ID
-            </label>
-            <div className="mt-3 flex flex-col sm:flex-row gap-3">
-              <Input
-                id="certId"
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-                placeholder="e.g. NBM-ISO9001-2024-0142"
-                className="h-12 text-base bg-cream"
-              />
+            <div className="grid gap-4 md:grid-cols-2">
+              <div>
+                <label htmlFor="certificateType" className="text-xs uppercase tracking-[0.3em] text-clay">
+                  Certificate Type
+                </label>
+                <select
+                  id="certificateType"
+                  value={certificateType}
+                  onChange={(e) => setCertificateType(e.target.value)}
+                  className="mt-3 h-12 w-full rounded-md border border-input bg-cream px-3 text-base text-foreground outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <option value="">Select Certificate Type</option>
+                  <option value="ISO Certificate">ISO Certificate</option>
+                  <option value="Training Certificate">Training Certificate</option>
+                  <option value="C-TPAT Certificate">C-TPAT Certificate</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="certificateNumber" className="text-xs uppercase tracking-[0.3em] text-clay">
+                  Certificate Number
+                </label>
+                <Input
+                  id="certificateNumber"
+                  value={certificateNumber}
+                  onChange={(e) => setCertificateNumber(e.target.value)}
+                  placeholder="Enter certificate number"
+                  className="mt-3 h-12 text-base bg-cream"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center">
               <Button
                 type="submit"
-                disabled={loading || !id.trim()}
+                disabled={loading || !certificateType || !certificateNumber.trim()}
                 className="h-12 px-6 rounded-md bg-forest-deep text-cream hover:bg-forest"
               >
                 {loading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" /> Checking
+                  </>
                 ) : (
                   <>
-                    <Search className="h-4 w-4" /> Verify
+                    <FileCheck2 className="h-4 w-4" /> Check Certificate
                   </>
                 )}
               </Button>
             </div>
             <p className="mt-4 text-xs text-foreground/55">
-              Try sample IDs: <span className="font-mono">NBM-ISO9001-2024-0142</span>,{" "}
-              <span className="font-mono">NBM-SMETA-2024-0455</span>,{" "}
-              <span className="font-mono">NBM-BSCI-2023-0708</span>.
+              URL format: <span className="font-mono">https://portal.nbm-intl.com/storage/certificates/[Type] [Number].pdf</span>
             </p>
           </form>
 
-          {searched && !loading && (
+          {searched && loading && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-8 rounded-3xl border border-border/60 bg-card p-8 text-center"
+            >
+              <Loader2 className="mx-auto h-8 w-8 animate-spin text-forest-deep" />
+              <p className="mt-3 text-foreground/70">Checking certificate...</p>
+            </motion.div>
+          )}
+
+          {searched && !loading && notFound && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-8 rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-8 text-center"
+            >
+              <AlertCircle className="mx-auto h-10 w-10 text-destructive" />
+              <h3 className="mt-4 font-display text-2xl text-forest-deep">Certificate not found</h3>
+              <p className="mt-2 text-foreground/70">
+                We could not find a certificate for the selected type and number.
+              </p>
+            </motion.div>
+          )}
+
+          {searched && !loading && !notFound && certificateUrl && (
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               className="mt-8"
             >
-              {result ? <CertificateCard cert={result} /> : <NotFoundCard query={id} />}
+              <div className="rounded-3xl border border-border/60 bg-card p-4 md:p-6 shadow-soft">
+                <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between mb-4">
+                  <h3 className="font-display text-2xl text-forest-deep">Certificate Preview</h3>
+                  <a
+                    href={certificateUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-forest-deep underline underline-offset-4"
+                  >
+                    Open in new tab <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+                <iframe
+                  title="Certificate Preview"
+                  src={certificateUrl}
+                  className="w-full h-[900px] rounded-xl border border-border/60 bg-background"
+                />
+              </div>
             </motion.div>
           )}
         </div>
@@ -118,69 +207,11 @@ function CertificateCheckPage() {
             Trusted, traceable, transparent.
           </h2>
           <p className="mt-4 text-foreground/70 leading-relaxed">
-            Every certificate issued by NBM International carries a unique identifier that links to its
-            original audit record. If a certificate cannot be verified here, please contact our office.
+            This check form matches the legacy NBM flow and opens certificate files directly from
+            the NBM certificate portal.
           </p>
         </div>
       </section>
     </>
   );
-}
-
-function CertificateCard({ cert }: { cert: Certificate }) {
-  const isValid = cert.status === "Valid";
-  return (
-    <div
-      className={`rounded-3xl border-2 overflow-hidden ${
-        isValid ? "border-forest bg-cream" : "border-destructive/40 bg-destructive/5"
-      }`}
-    >
-      <div
-        className={`px-6 py-4 flex items-center gap-3 ${
-          isValid ? "bg-forest-deep text-cream" : "bg-destructive text-destructive-foreground"
-        }`}
-      >
-        {isValid ? <CheckCircle2 className="h-6 w-6" /> : <AlertCircle className="h-6 w-6" />}
-        <div>
-          <p className="text-xs uppercase tracking-[0.25em] opacity-80">Status</p>
-          <p className="font-display text-xl">{cert.status}</p>
-        </div>
-      </div>
-      <dl className="grid gap-x-8 gap-y-5 p-6 md:p-8 sm:grid-cols-2">
-        <Field label="Certificate ID" value={<span className="font-mono">{cert.id}</span>} />
-        <Field label="Holder" value={cert.holder} />
-        <Field label="Standard" value={cert.standard} className="sm:col-span-2" />
-        <Field label="Scope" value={cert.scope} className="sm:col-span-2" />
-        <Field label="Issued On" value={formatDate(cert.issuedOn)} />
-        <Field label="Expires On" value={formatDate(cert.expiresOn)} />
-        <Field label="Country" value={cert.country} />
-      </dl>
-    </div>
-  );
-}
-
-function Field({ label, value, className }: { label: string; value: React.ReactNode; className?: string }) {
-  return (
-    <div className={className}>
-      <dt className="text-xs uppercase tracking-[0.25em] text-foreground/55">{label}</dt>
-      <dd className="mt-1.5 text-foreground">{value}</dd>
-    </div>
-  );
-}
-
-function NotFoundCard({ query }: { query: string }) {
-  return (
-    <div className="rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-8 text-center">
-      <AlertCircle className="mx-auto h-10 w-10 text-destructive" />
-      <h3 className="mt-4 font-display text-2xl text-forest-deep">No certificate found</h3>
-      <p className="mt-2 text-foreground/70">
-        We could not find a certificate matching{" "}
-        <span className="font-mono text-forest-deep">"{query}"</span>. Please double-check the ID and try again.
-      </p>
-    </div>
-  );
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 }

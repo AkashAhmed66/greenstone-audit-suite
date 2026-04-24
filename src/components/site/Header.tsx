@@ -1,11 +1,17 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, ChevronRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
+import { api, type ServiceCategory } from "@/lib/api";
 
 type DropdownItem = { to: string; label: string; description?: string };
 type NavLink = { to: string; label: string; children?: DropdownItem[] };
+
+type ServiceNavItem = {
+  category: ServiceCategory;
+  items: ServiceCategory["items"];
+};
 
 const navLinks: NavLink[] = [
   { to: "/", label: "Home" },
@@ -13,9 +19,9 @@ const navLinks: NavLink[] = [
     to: "/about",
     label: "About",
     children: [
-      { to: "/about", label: "NBM International Ltd.", description: "Who we are and what we stand for." },
-      { to: "/about/quality-and-integrity", label: "Quality & Integrity", description: "Our commitment to impartial assurance." },
-      { to: "/about/who-we-work-with", label: "Who We Work With", description: "Brands, retailers and supply-chain partners." },
+      { to: "/about", label: "About Nbm", description: "NBM overview, mission, vision and service scope." },
+      { to: "/quality-and-integrity", label: "Quality & Integrity", description: "Ethics, impartiality and reporting commitments." },
+      { to: "/who-we-work-with", label: "Who We Work With", description: "How we collaborate across the value chain." },
     ],
   },
   {
@@ -44,11 +50,16 @@ const navLinks: NavLink[] = [
   { to: "/contact", label: "Contact" },
 ];
 
+const logServiceFlow = (_event: string, _payload?: unknown) => {};
+
 export function Header() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [serviceNav, setServiceNav] = useState<ServiceNavItem[]>([]);
+  const [hoveredServiceSlug, setHoveredServiceSlug] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -57,6 +68,24 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    api.getServiceCategories().then((categories) => {
+      if (!mounted) return;
+      logServiceFlow("nav.services.categories-loaded", { categoryCount: categories.length });
+      setServiceNav(categories.map((category) => ({ category, items: category.items })));
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (openDropdown === "Services" && serviceNav.length > 0 && !hoveredServiceSlug) {
+      setHoveredServiceSlug(serviceNav[0].category.slug);
+    }
+  }, [hoveredServiceSlug, openDropdown, serviceNav]);
 
   const handleEnter = (label: string) => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -75,6 +104,57 @@ export function Header() {
     ? "text-foreground/70 hover:text-foreground"
     : "text-white/85 hover:text-white";
 
+  const hoveredService = serviceNav.find((entry) => entry.category.slug === hoveredServiceSlug) ?? serviceNav[0];
+
+  const extractPayloadData = (payload: unknown): unknown => {
+    if (!payload || typeof payload !== "object") return null;
+    const record = payload as Record<string, unknown>;
+    return record.data ?? record.result ?? null;
+  };
+
+  const handleSubServiceClick = async (
+    source: "desktop-mega-menu" | "mobile-menu",
+    categorySlug: string,
+    serviceSlug: string,
+    serviceId: string | undefined,
+    closeMenu: () => void,
+  ) => {
+    logServiceFlow("nav.services.sub-service-click.akash", {
+      source,
+      categorySlug,
+      serviceSlug,
+      serviceId,
+    });
+
+    if (serviceId) {
+      const payload = await api.getServiceDetailRaw(serviceId);
+      const data = extractPayloadData(payload);
+      logServiceFlow("nav.services.sub-service-click.akash.api-response", {
+        source,
+        serviceId,
+        endpoint: "https://portal.nbm-intl.com/api/service-details/:id",
+        payload,
+      });
+      logServiceFlow("nav.services.sub-service-click.akash.api-data", {
+        source,
+        serviceId,
+        data,
+      });
+
+      if (payload) {
+        api.seedServiceDetailFromRaw(payload);
+      }
+    }
+
+    closeMenu();
+    await navigate({
+      to: `/services/${categorySlug}/${serviceSlug}`,
+      search: {
+        serviceId,
+      },
+    });
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -86,7 +166,7 @@ export function Header() {
 
         <nav className="hidden lg:flex items-center gap-0.5">
           {navLinks.map((link) => {
-            const hasChildren = !!link.children?.length;
+            const hasChildren = !!link.children?.length || (link.label === "Services" && serviceNav.length > 0);
             return (
               <div
                 key={link.label}
@@ -103,7 +183,7 @@ export function Header() {
                   {link.label}
                   {hasChildren && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
                 </Link>
-                {hasChildren && openDropdown === link.label && (
+                {hasChildren && openDropdown === link.label && link.label !== "Services" && (
                   <div className="absolute left-0 top-full pt-3 z-50">
                     <div className="min-w-[280px] rounded-xl border border-border/60 bg-cream shadow-elegant overflow-hidden">
                       <ul className="py-2">
@@ -126,6 +206,97 @@ export function Header() {
                           </li>
                         ))}
                       </ul>
+                    </div>
+                  </div>
+                )}
+                {link.label === "Services" && openDropdown === link.label && serviceNav.length > 0 && (
+                  <div className="absolute left-0 top-full pt-3 z-50">
+                    <div className="w-[860px] max-w-[calc(100vw-2rem)] h-[560px] rounded-2xl border border-border/60 bg-cream shadow-elegant overflow-hidden">
+                      <div className="grid h-full grid-cols-12 gap-0">
+                        <div className="col-span-4 h-full border-r border-border/60 p-5 bg-sand/20 overflow-y-auto">
+                          <p className="text-xs uppercase tracking-[0.28em] text-clay">Services</p>
+                          <ul className="mt-4 space-y-2">
+                            {serviceNav.map(({ category }) => {
+                              const isActive = hoveredServiceSlug === category.slug || (!hoveredServiceSlug && serviceNav[0]?.category.slug === category.slug);
+                              return (
+                                <li key={category.slug}>
+                                  <button
+                                    type="button"
+                                    onMouseEnter={() => setHoveredServiceSlug(category.slug)}
+                                    onFocus={() => setHoveredServiceSlug(category.slug)}
+                                    onClick={() => setHoveredServiceSlug(category.slug)}
+                                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition-colors ${
+                                      isActive ? "bg-forest-deep/6 text-forest-deep" : "hover:bg-forest-deep/5"
+                                    }`}
+                                  >
+                                    <span className="text-sm font-medium">{category.title}</span>
+                                    <ChevronRight className="h-4 w-4 text-clay" />
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                        <div className="col-span-8 h-full p-5 overflow-y-auto">
+                          {hoveredService ? (
+                            <>
+                              <div className="flex items-start justify-between gap-4">
+                                <div>
+                                  <p className="text-xs uppercase tracking-[0.28em] text-clay">Sub Services</p>
+                                  <h3 className="mt-2 font-display text-2xl text-forest-deep">{hoveredService.category.title}</h3>
+                                  <p className="mt-2 text-sm text-foreground/65 leading-relaxed max-w-xl">
+                                    {hoveredService.category.tagline}
+                                  </p>
+                                </div>
+                                <Link
+                                  to={`/services/${hoveredService.category.slug}`}
+                                  className="text-sm font-medium text-forest-deep hover:text-clay"
+                                  onClick={() => {
+                                    logServiceFlow("nav.services.category-click", {
+                                      source: "desktop-mega-menu",
+                                      categorySlug: hoveredService.category.slug,
+                                      categoryId: hoveredService.category.id,
+                                    });
+                                    setOpenDropdown(null);
+                                  }}
+                                >
+                                  View page
+                                </Link>
+                              </div>
+                              <div className="mt-5 grid grid-cols-1 gap-2">
+                                {hoveredService.items.map((item) => (
+                                  <Link
+                                    key={item.slug}
+                                    to={`/services/${hoveredService.category.slug}/${item.slug}`}
+                                    search={{ serviceId: item.id }}
+                                    className="group flex items-start justify-between rounded-2xl border border-border/60 bg-card px-4 py-3 hover:border-clay/50 hover:bg-sand/30 transition-colors"
+                                    onClick={(event) => {
+                                      event.preventDefault();
+                                      void handleSubServiceClick(
+                                        "desktop-mega-menu",
+                                        hoveredService.category.slug,
+                                        item.slug,
+                                        item.id,
+                                        () => setOpenDropdown(null),
+                                      );
+                                    }}
+                                  >
+                                    <div>
+                                      <p className="font-medium text-forest-deep group-hover:text-clay transition-colors">{item.name}</p>
+                                      <p className="mt-1 text-xs text-foreground/60 leading-snug">{item.summary}</p>
+                                    </div>
+                                    <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-clay opacity-70" />
+                                  </Link>
+                                ))}
+                              </div>
+                            </>
+                          ) : (
+                            <div className="flex h-full min-h-[240px] items-center justify-center rounded-2xl border border-dashed border-border/70 bg-sand/20 text-sm text-foreground/60">
+                              Hover a service to see its items.
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -160,7 +331,7 @@ export function Header() {
         <div className="lg:hidden bg-cream border-t border-border/60 max-h-[calc(100vh-5rem)] overflow-y-auto">
           <nav className="container-edge py-4 flex flex-col">
             {navLinks.map((link) => {
-              const hasChildren = !!link.children?.length;
+              const hasChildren = !!link.children?.length || (link.label === "Services" && serviceNav.length > 0);
               const isExpanded = mobileExpanded === link.label;
               return (
                 <div key={link.label} className="border-b border-border/50 last:border-0">
@@ -182,7 +353,7 @@ export function Header() {
                       </button>
                     )}
                   </div>
-                  {hasChildren && isExpanded && (
+                  {link.label !== "Services" && hasChildren && isExpanded && (
                     <ul className="pb-3 pl-4 space-y-1">
                       {link.children!.map((c) => (
                         <li key={c.to}>
@@ -196,6 +367,51 @@ export function Header() {
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {link.label === "Services" && hasChildren && isExpanded && (
+                    <div className="pb-3 pl-4 pr-2 space-y-3">
+                      {serviceNav.map(({ category, items }) => (
+                        <div key={category.slug} className="rounded-2xl border border-border/60 bg-sand/20 p-4">
+                          <Link
+                            to={`/services/${category.slug}`}
+                            onClick={() => {
+                              logServiceFlow("nav.services.category-click", {
+                                source: "mobile-menu",
+                                categorySlug: category.slug,
+                                categoryId: category.id,
+                              });
+                              setOpen(false);
+                            }}
+                            className="font-display text-lg text-forest-deep"
+                          >
+                            {category.title}
+                          </Link>
+                          <ul className="mt-3 space-y-1">
+                            {items.map((item) => (
+                              <li key={item.slug}>
+                                <Link
+                                  to={`/services/${category.slug}/${item.slug}`}
+                                  search={{ serviceId: item.id }}
+                                  onClick={(event) => {
+                                    event.preventDefault();
+                                    void handleSubServiceClick(
+                                      "mobile-menu",
+                                      category.slug,
+                                      item.slug,
+                                      item.id,
+                                      () => setOpen(false),
+                                    );
+                                  }}
+                                  className="block py-1 text-sm text-foreground/75 hover:text-forest-deep"
+                                >
+                                  {item.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
               );

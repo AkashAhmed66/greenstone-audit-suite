@@ -1,13 +1,37 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Leaf, Target, Globe2 } from "lucide-react";
+import { ArrowRight, ExternalLink, Globe2, Leaf, Newspaper, Target } from "lucide-react";
 import heroImg from "@/assets/hero-forest.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { api, type SustainabilityPayload } from "@/lib/api";
+import {
+  api,
+  type SustainabilityNewsItem,
+  type SustainabilityPayload,
+  type SustainabilityReportItem,
+  type SustainabilityReportCategory,
+} from "@/lib/api";
+
+type SustainabilityPageData = {
+  content: SustainabilityPayload;
+  reportCategories: SustainabilityReportCategory[];
+  news: SustainabilityNewsItem[];
+};
 
 export const Route = createFileRoute("/sustainability")({
-  loader: (): Promise<SustainabilityPayload> => api.getSustainability(),
+  loader: async (): Promise<SustainabilityPageData> => {
+    const [content, reportCategories, news] = await Promise.all([
+      api.getSustainability(),
+      api.getSustainabilityReportCategories(),
+      api.getSustainabilityNews(),
+    ]);
+
+    return {
+      content,
+      reportCategories,
+      news,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Sustainability — Our Commitments & Impact | NBM International" },
@@ -34,6 +58,7 @@ export const Route = createFileRoute("/sustainability")({
 
 function SustainabilityPage() {
   const data = Route.useLoaderData();
+  const content = data.content;
 
   return (
     <>
@@ -44,97 +69,11 @@ function SustainabilityPage() {
         <div className="container-edge relative max-w-5xl">
           <p className="text-xs uppercase tracking-[0.3em] text-leaf">Sustainability</p>
           <h1 className="mt-5 font-display text-5xl md:text-7xl leading-[1.02] text-balance">
-            <span className="text-leaf">Sustainability</span> {data.intro.headline}
+            <span className="text-leaf">Sustainability</span> {content.intro.headline}
           </h1>
           <p className="mt-7 max-w-2xl text-lg text-cream/80 leading-relaxed text-pretty">
-            {data.intro.body}
+            {content.intro.body}
           </p>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28">
-        <div className="container-edge">
-          <SectionHeading
-            eyebrow="Impact at a glance"
-            title={<>Numbers that <em className="font-display italic text-clay">matter</em>.</>}
-          />
-          <div className="mt-12 grid gap-px bg-border rounded-2xl overflow-hidden md:grid-cols-2 lg:grid-cols-4">
-            {data.impact.map((s : any) => (
-              <div key={s.label} className="bg-cream p-8">
-                <p className="font-display text-5xl text-forest-deep">{s.value}</p>
-                <p className="mt-3 text-sm text-foreground/65 leading-relaxed">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28 bg-sand/40">
-        <div className="container-edge grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              eyebrow="Our commitments"
-              title={<>Promises we <em className="font-display italic text-clay">measure</em>.</>}
-              description="Each commitment has a published baseline, target year and an executive sponsor."
-            />
-          </div>
-          <ul className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
-            {data.commitments.map((c : any, i : number) => (
-              <motion.li
-                key={c.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: i * 0.06, duration: 0.5 }}
-                className="rounded-2xl bg-cream border border-border/60 p-6 hover-lift"
-              >
-                <Target className="h-5 w-5 text-clay" />
-                <h3 className="mt-4 font-display text-xl text-forest-deep">{c.title}</h3>
-                <p className="mt-2 text-sm text-foreground/65 leading-relaxed">{c.body}</p>
-              </motion.li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28">
-        <div className="container-edge grid gap-14 lg:grid-cols-2">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-clay">Frameworks we report to</p>
-            <h2 className="mt-4 font-display text-3xl md:text-4xl text-forest-deep">
-              Built on the world's leading standards.
-            </h2>
-            <ul className="mt-8 flex flex-wrap gap-2.5">
-              {data.frameworks.map((f : any) => (
-                <li
-                  key={f}
-                  className="rounded-full border border-forest-deep/20 bg-card px-4 py-2 text-sm text-forest-deep"
-                >
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-clay">SDGs we support</p>
-            <h2 className="mt-4 font-display text-3xl md:text-4xl text-forest-deep">
-              UN Sustainable Development Goals.
-            </h2>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {data.sdgs.map((s : any) => (
-                <li
-                  key={s.code}
-                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card p-4"
-                >
-                  <Globe2 className="h-5 w-5 text-forest" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-clay">{s.code}</p>
-                    <p className="text-sm text-forest-deep">{s.title}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
@@ -142,26 +81,38 @@ function SustainabilityPage() {
         <div className="container-edge">
           <SectionHeading
             eyebrow="Reports & disclosures"
-            title={<>Read the <em className="font-display italic text-clay">full story</em>.</>}
+            title={<>Sustainability <em className="font-display italic text-clay">Reports</em> by Category.</>}
+            description="Reports are grouped from the API by category so users can browse by focus area quickly."
           />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {data.reports.map((r : any) => (
-              <div
-                key={r.title}
-                className="rounded-2xl bg-cream border border-border/60 p-6 flex flex-col hover-lift"
-              >
-                <Leaf className="h-6 w-6 text-forest" />
-                <p className="mt-4 text-xs uppercase tracking-[0.25em] text-clay">{r.year}</p>
-                <h3 className="mt-2 font-display text-xl text-forest-deep leading-tight">{r.title}</h3>
-                <p className="mt-3 text-sm text-foreground/65 leading-relaxed flex-1">{r.summary}</p>
-                <div className="mt-5 flex items-center justify-between">
-                  <span className="text-xs text-foreground/55">PDF · {r.size}</span>
-                  <Button size="sm" variant="outline" className="rounded-full border-forest-deep/30">
-                    <Download className="h-4 w-4 mr-1.5" /> Download
-                  </Button>
-                </div>
+          <div className="mt-12 space-y-10">
+            {data.reportCategories.length ? (
+              data.reportCategories.map((category : any) => (
+                <ReportMarquee key={category.title} category={category} />
+              ))
+            ) : (
+              <div className="rounded-2xl border border-border/60 bg-card p-8 text-center text-foreground/70">
+                No reports are available right now.
               </div>
-            ))}
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28">
+        <div className="container-edge">
+          <SectionHeading
+            eyebrow="News & updates"
+            title={<>Latest <em className="font-display italic text-clay">News</em> and Events.</>}
+            description="News feed is loaded directly from the API and presented in the same visual system as the rest of the page."
+          />
+          <div className="mt-12">
+            {data.news.length ? (
+              <NewsMarquee items={data.news} />
+            ) : (
+              <div className="rounded-2xl border border-border/60 bg-card p-8 text-center text-foreground/70">
+                No news items are available right now.
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -184,5 +135,130 @@ function SustainabilityPage() {
         </div>
       </section>
     </>
+  );
+}
+
+function ReportMarquee({
+  category,
+}: {
+  category: SustainabilityReportCategory;
+}) {
+  const items = [...category.reports, ...category.reports];
+
+  return (
+    <div className="rounded-3xl border border-border/60 bg-card p-5 md:p-6 shadow-soft overflow-hidden">
+      <div className="flex items-center gap-3 px-1">
+        <Leaf className="h-5 w-5 text-forest" />
+        <h3 className="font-display text-2xl text-forest-deep">{category.title}</h3>
+      </div>
+
+      <div className="relative mt-6 overflow-hidden rounded-2xl">
+        <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-card to-transparent z-10" />
+        <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-card to-transparent z-10" />
+        <div className="flex w-max gap-5 marquee">
+          {items.map((report, index) => (
+            <ReportCard key={`${category.title}-${report.title}-${index}`} report={report} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReportCard({ report }: { report: SustainabilityReportItem }) {
+  return (
+    <article className="w-[280px] sm:w-[320px] shrink-0 rounded-2xl bg-cream border border-border/60 p-5 flex flex-col hover-lift">
+      {report.thumb ? (
+        <a
+          href={report.link}
+          target="_blank"
+          rel="noreferrer"
+          className="block aspect-[4/3] rounded-xl overflow-hidden border border-border/60 bg-sand/30"
+        >
+          <img
+            src={report.thumb}
+            alt={report.title}
+            loading="lazy"
+            className="h-full w-full object-contain p-2"
+          />
+        </a>
+      ) : (
+        <div className="aspect-[4/3] w-full rounded-xl border border-dashed border-border/80 bg-sand/50 flex items-center justify-center text-foreground/50 text-sm">
+          Report preview unavailable
+        </div>
+      )}
+
+      <h4 className="mt-4 font-display text-lg text-forest-deep leading-tight">{report.title}</h4>
+      <a
+        href={report.link}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-4 inline-flex items-center gap-2 text-sm text-forest-deep underline underline-offset-4"
+      >
+        Read report <ExternalLink className="h-4 w-4" />
+      </a>
+    </article>
+  );
+}
+
+function NewsMarquee({ items }: { items: SustainabilityNewsItem[] }) {
+  const track = [...items, ...items];
+
+  return (
+    <div className="rounded-3xl border border-border/60 bg-card p-5 md:p-6 shadow-soft overflow-hidden">
+      <div className="flex items-center gap-3 px-1">
+        <Newspaper className="h-5 w-5 text-forest" />
+        <h3 className="font-display text-2xl text-forest-deep">News & Events</h3>
+      </div>
+
+      <div className="relative mt-6 overflow-hidden rounded-2xl">
+        <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-card to-transparent z-10" />
+        <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-card to-transparent z-10" />
+        <div className="flex w-max gap-5 marquee">
+          {track.map((newsItem, index) => (
+            <NewsCard key={`${newsItem.link}-${newsItem.title}-${index}`} newsItem={newsItem} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NewsCard({ newsItem }: { newsItem: SustainabilityNewsItem }) {
+  return (
+    <article className="w-[280px] sm:w-[320px] shrink-0 rounded-2xl bg-cream border border-border/60 p-5 flex flex-col hover-lift">
+      {newsItem.thumb ? (
+        <a
+          href={newsItem.link}
+          target="_blank"
+          rel="noreferrer"
+          className="block aspect-[4/3] rounded-xl overflow-hidden border border-border/60 bg-sand/30"
+        >
+          <img
+            src={newsItem.thumb}
+            alt={newsItem.title}
+            loading="lazy"
+            className="h-full w-full object-contain p-2"
+          />
+        </a>
+      ) : (
+        <div className="aspect-[4/3] w-full rounded-xl border border-dashed border-border/80 bg-sand/50 flex items-center justify-center text-foreground/50 text-sm">
+          News preview unavailable
+        </div>
+      )}
+
+      <div className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-forest-deep text-cream">
+        <Newspaper className="h-4 w-4" />
+      </div>
+      <h3 className="mt-3 font-display text-xl text-forest-deep leading-tight">{newsItem.title}</h3>
+      <a
+        href={newsItem.link}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-4 inline-flex items-center gap-2 text-sm text-forest-deep underline underline-offset-4"
+      >
+        Read news <ExternalLink className="h-4 w-4" />
+      </a>
+    </article>
   );
 }

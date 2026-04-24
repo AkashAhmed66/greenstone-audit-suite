@@ -93,6 +93,18 @@ function ServicesPage() {
                   </span>
                   <h3 className="mt-5 font-display text-2xl text-forest-deep leading-tight">{c.title}</h3>
                   <p className="mt-3 text-sm text-foreground/65 leading-relaxed flex-1">{c.tagline}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {c.items.slice(0, 4).map((item) => (
+                      <Link
+                        key={item.slug}
+                        to={`/services/${c.slug}/${item.slug}`}
+                        search={{ serviceId: item.id, categoryId: c.id }}
+                        className="rounded-full border border-border/60 bg-sand/30 px-3 py-1 text-xs text-foreground/70 hover:border-clay hover:text-clay transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
                   <Link
                     to="/services/$slug"
                     params={{ slug: c.slug }}

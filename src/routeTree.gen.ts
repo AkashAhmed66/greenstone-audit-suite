@@ -9,28 +9,64 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WhoWeWorkWithRouteImport } from './routes/who-we-work-with'
 import { Route as TrainingsRouteImport } from './routes/trainings'
+import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
 import { Route as SustainabilityRouteImport } from './routes/sustainability'
+import { Route as StatementOfImpartialityRouteImport } from './routes/statement-of-impartiality'
+import { Route as QualityIntegrityRouteImport } from './routes/quality-integrity'
+import { Route as QualityAndIntegrityRouteImport } from './routes/quality-and-integrity'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CertificateCheckRouteImport } from './routes/certificate-check'
+import { Route as AboutEcotecRouteImport } from './routes/about-ecotec'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TrainingsIndexRouteImport } from './routes/trainings.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as TrainingsSchedulesRouteImport } from './routes/trainings.schedules'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
-import { Route as AboutWhoWeWorkWithRouteImport } from './routes/about.who-we-work-with'
-import { Route as AboutQualityAndIntegrityRouteImport } from './routes/about.quality-and-integrity'
+import { Route as ServicesSlugServiceSlugRouteImport } from './routes/services.$slug.$serviceSlug'
 
+const WhoWeWorkWithRoute = WhoWeWorkWithRouteImport.update({
+  id: '/who-we-work-with',
+  path: '/who-we-work-with',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainingsRoute = TrainingsRouteImport.update({
   id: '/trainings',
   path: '/trainings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsOfUseRoute = TermsOfUseRouteImport.update({
+  id: '/terms-of-use',
+  path: '/terms-of-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SustainabilityRoute = SustainabilityRouteImport.update({
   id: '/sustainability',
   path: '/sustainability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatementOfImpartialityRoute = StatementOfImpartialityRouteImport.update({
+  id: '/statement-of-impartiality',
+  path: '/statement-of-impartiality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityIntegrityRoute = QualityIntegrityRouteImport.update({
+  id: '/quality-integrity',
+  path: '/quality-integrity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityAndIntegrityRoute = QualityAndIntegrityRouteImport.update({
+  id: '/quality-and-integrity',
+  path: '/quality-and-integrity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -46,6 +82,11 @@ const ContactRoute = ContactRouteImport.update({
 const CertificateCheckRoute = CertificateCheckRouteImport.update({
   id: '/certificate-check',
   path: '/certificate-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutEcotecRoute = AboutEcotecRouteImport.update({
+  id: '/about-ecotec',
+  path: '/about-ecotec',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -78,124 +119,168 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutWhoWeWorkWithRoute = AboutWhoWeWorkWithRouteImport.update({
-  id: '/who-we-work-with',
-  path: '/who-we-work-with',
-  getParentRoute: () => AboutRoute,
+const ServicesSlugServiceSlugRoute = ServicesSlugServiceSlugRouteImport.update({
+  id: '/$serviceSlug',
+  path: '/$serviceSlug',
+  getParentRoute: () => ServicesSlugRoute,
 } as any)
-const AboutQualityAndIntegrityRoute =
-  AboutQualityAndIntegrityRouteImport.update({
-    id: '/quality-and-integrity',
-    path: '/quality-and-integrity',
-    getParentRoute: () => AboutRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRouteWithChildren
+  '/about': typeof AboutRoute
+  '/about-ecotec': typeof AboutEcotecRoute
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quality-and-integrity': typeof QualityAndIntegrityRoute
+  '/quality-integrity': typeof QualityIntegrityRoute
+  '/statement-of-impartiality': typeof StatementOfImpartialityRoute
   '/sustainability': typeof SustainabilityRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/trainings': typeof TrainingsRouteWithChildren
-  '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
-  '/about/who-we-work-with': typeof AboutWhoWeWorkWithRoute
-  '/services/$slug': typeof ServicesSlugRoute
+  '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
   '/services/': typeof ServicesIndexRoute
   '/trainings/': typeof TrainingsIndexRoute
+  '/services/$slug/$serviceSlug': typeof ServicesSlugServiceSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRouteWithChildren
+  '/about': typeof AboutRoute
+  '/about-ecotec': typeof AboutEcotecRoute
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quality-and-integrity': typeof QualityAndIntegrityRoute
+  '/quality-integrity': typeof QualityIntegrityRoute
+  '/statement-of-impartiality': typeof StatementOfImpartialityRoute
   '/sustainability': typeof SustainabilityRoute
-  '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
-  '/about/who-we-work-with': typeof AboutWhoWeWorkWithRoute
-  '/services/$slug': typeof ServicesSlugRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
   '/services': typeof ServicesIndexRoute
   '/trainings': typeof TrainingsIndexRoute
+  '/services/$slug/$serviceSlug': typeof ServicesSlugServiceSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRouteWithChildren
+  '/about': typeof AboutRoute
+  '/about-ecotec': typeof AboutEcotecRoute
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quality-and-integrity': typeof QualityAndIntegrityRoute
+  '/quality-integrity': typeof QualityIntegrityRoute
+  '/statement-of-impartiality': typeof StatementOfImpartialityRoute
   '/sustainability': typeof SustainabilityRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/trainings': typeof TrainingsRouteWithChildren
-  '/about/quality-and-integrity': typeof AboutQualityAndIntegrityRoute
-  '/about/who-we-work-with': typeof AboutWhoWeWorkWithRoute
-  '/services/$slug': typeof ServicesSlugRoute
+  '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
   '/services/': typeof ServicesIndexRoute
   '/trainings/': typeof TrainingsIndexRoute
+  '/services/$slug/$serviceSlug': typeof ServicesSlugServiceSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/about-ecotec'
     | '/certificate-check'
     | '/contact'
     | '/industries'
+    | '/privacy-policy'
+    | '/quality-and-integrity'
+    | '/quality-integrity'
+    | '/statement-of-impartiality'
     | '/sustainability'
+    | '/terms-of-use'
     | '/trainings'
-    | '/about/quality-and-integrity'
-    | '/about/who-we-work-with'
+    | '/who-we-work-with'
     | '/services/$slug'
     | '/trainings/schedules'
     | '/services/'
     | '/trainings/'
+    | '/services/$slug/$serviceSlug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/about-ecotec'
     | '/certificate-check'
     | '/contact'
     | '/industries'
+    | '/privacy-policy'
+    | '/quality-and-integrity'
+    | '/quality-integrity'
+    | '/statement-of-impartiality'
     | '/sustainability'
-    | '/about/quality-and-integrity'
-    | '/about/who-we-work-with'
+    | '/terms-of-use'
+    | '/who-we-work-with'
     | '/services/$slug'
     | '/trainings/schedules'
     | '/services'
     | '/trainings'
+    | '/services/$slug/$serviceSlug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/about-ecotec'
     | '/certificate-check'
     | '/contact'
     | '/industries'
+    | '/privacy-policy'
+    | '/quality-and-integrity'
+    | '/quality-integrity'
+    | '/statement-of-impartiality'
     | '/sustainability'
+    | '/terms-of-use'
     | '/trainings'
-    | '/about/quality-and-integrity'
-    | '/about/who-we-work-with'
+    | '/who-we-work-with'
     | '/services/$slug'
     | '/trainings/schedules'
     | '/services/'
     | '/trainings/'
+    | '/services/$slug/$serviceSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  AboutEcotecRoute: typeof AboutEcotecRoute
   CertificateCheckRoute: typeof CertificateCheckRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  QualityAndIntegrityRoute: typeof QualityAndIntegrityRoute
+  QualityIntegrityRoute: typeof QualityIntegrityRoute
+  StatementOfImpartialityRoute: typeof StatementOfImpartialityRoute
   SustainabilityRoute: typeof SustainabilityRoute
+  TermsOfUseRoute: typeof TermsOfUseRoute
   TrainingsRoute: typeof TrainingsRouteWithChildren
-  ServicesSlugRoute: typeof ServicesSlugRoute
+  WhoWeWorkWithRoute: typeof WhoWeWorkWithRoute
+  ServicesSlugRoute: typeof ServicesSlugRouteWithChildren
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/who-we-work-with': {
+      id: '/who-we-work-with'
+      path: '/who-we-work-with'
+      fullPath: '/who-we-work-with'
+      preLoaderRoute: typeof WhoWeWorkWithRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trainings': {
       id: '/trainings'
       path: '/trainings'
@@ -203,11 +288,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms-of-use': {
+      id: '/terms-of-use'
+      path: '/terms-of-use'
+      fullPath: '/terms-of-use'
+      preLoaderRoute: typeof TermsOfUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sustainability': {
       id: '/sustainability'
       path: '/sustainability'
       fullPath: '/sustainability'
       preLoaderRoute: typeof SustainabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/statement-of-impartiality': {
+      id: '/statement-of-impartiality'
+      path: '/statement-of-impartiality'
+      fullPath: '/statement-of-impartiality'
+      preLoaderRoute: typeof StatementOfImpartialityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality-integrity': {
+      id: '/quality-integrity'
+      path: '/quality-integrity'
+      fullPath: '/quality-integrity'
+      preLoaderRoute: typeof QualityIntegrityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality-and-integrity': {
+      id: '/quality-and-integrity'
+      path: '/quality-and-integrity'
+      fullPath: '/quality-and-integrity'
+      preLoaderRoute: typeof QualityAndIntegrityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -229,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/certificate-check'
       fullPath: '/certificate-check'
       preLoaderRoute: typeof CertificateCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-ecotec': {
+      id: '/about-ecotec'
+      path: '/about-ecotec'
+      fullPath: '/about-ecotec'
+      preLoaderRoute: typeof AboutEcotecRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -273,34 +400,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about/who-we-work-with': {
-      id: '/about/who-we-work-with'
-      path: '/who-we-work-with'
-      fullPath: '/about/who-we-work-with'
-      preLoaderRoute: typeof AboutWhoWeWorkWithRouteImport
-      parentRoute: typeof AboutRoute
-    }
-    '/about/quality-and-integrity': {
-      id: '/about/quality-and-integrity'
-      path: '/quality-and-integrity'
-      fullPath: '/about/quality-and-integrity'
-      preLoaderRoute: typeof AboutQualityAndIntegrityRouteImport
-      parentRoute: typeof AboutRoute
+    '/services/$slug/$serviceSlug': {
+      id: '/services/$slug/$serviceSlug'
+      path: '/$serviceSlug'
+      fullPath: '/services/$slug/$serviceSlug'
+      preLoaderRoute: typeof ServicesSlugServiceSlugRouteImport
+      parentRoute: typeof ServicesSlugRoute
     }
   }
 }
-
-interface AboutRouteChildren {
-  AboutQualityAndIntegrityRoute: typeof AboutQualityAndIntegrityRoute
-  AboutWhoWeWorkWithRoute: typeof AboutWhoWeWorkWithRoute
-}
-
-const AboutRouteChildren: AboutRouteChildren = {
-  AboutQualityAndIntegrityRoute: AboutQualityAndIntegrityRoute,
-  AboutWhoWeWorkWithRoute: AboutWhoWeWorkWithRoute,
-}
-
-const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
 
 interface TrainingsRouteChildren {
   TrainingsSchedulesRoute: typeof TrainingsSchedulesRoute
@@ -316,15 +424,34 @@ const TrainingsRouteWithChildren = TrainingsRoute._addFileChildren(
   TrainingsRouteChildren,
 )
 
+interface ServicesSlugRouteChildren {
+  ServicesSlugServiceSlugRoute: typeof ServicesSlugServiceSlugRoute
+}
+
+const ServicesSlugRouteChildren: ServicesSlugRouteChildren = {
+  ServicesSlugServiceSlugRoute: ServicesSlugServiceSlugRoute,
+}
+
+const ServicesSlugRouteWithChildren = ServicesSlugRoute._addFileChildren(
+  ServicesSlugRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRouteWithChildren,
+  AboutRoute: AboutRoute,
+  AboutEcotecRoute: AboutEcotecRoute,
   CertificateCheckRoute: CertificateCheckRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  QualityAndIntegrityRoute: QualityAndIntegrityRoute,
+  QualityIntegrityRoute: QualityIntegrityRoute,
+  StatementOfImpartialityRoute: StatementOfImpartialityRoute,
   SustainabilityRoute: SustainabilityRoute,
+  TermsOfUseRoute: TermsOfUseRoute,
   TrainingsRoute: TrainingsRouteWithChildren,
-  ServicesSlugRoute: ServicesSlugRoute,
+  WhoWeWorkWithRoute: WhoWeWorkWithRoute,
+  ServicesSlugRoute: ServicesSlugRouteWithChildren,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport

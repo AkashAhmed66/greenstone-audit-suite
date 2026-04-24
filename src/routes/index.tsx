@@ -15,9 +15,11 @@ import heroImg from "@/assets/hero-forest.jpg";
 import aboutImg from "@/assets/about-sapling.jpg";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { services } from "@/components/site/services-data";
+import { api } from "@/lib/api";
+import { getServiceVisual } from "@/lib/service-media";
 
 export const Route = createFileRoute("/")({
+  loader: () => api.getServiceCategories(),
   head: () => ({
     meta: [
       { title: "NBM International — ESG Audit, Certification & Sustainability" },
@@ -53,7 +55,11 @@ const whyChoose = [
   { icon: Leaf, title: "Independent & Impartial", text: "Transparent, conflict-free assurance you can trust." },
 ];
 
+const serviceIcons = [ShieldCheck, FileBarChart, Leaf, GraduationCap, Globe2, Users, Building2];
+
 function HomePage() {
+  const services = Route.useLoaderData();
+
   return (
     <>
       {/* HERO */}
@@ -181,8 +187,10 @@ function HomePage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {services.map((s, i) => {
-              const Icon = [ShieldCheck, FileBarChart, Leaf, GraduationCap][i];
+            {services.map((s : any, i : number) => {
+              const Icon = serviceIcons[i % serviceIcons.length];
+              const visual = getServiceVisual(s.slug);
+              const cardImage = s.items[0]?.image || visual.image;
               return (
                 <motion.div
                   key={s.slug}
@@ -192,23 +200,32 @@ function HomePage() {
                   transition={{ delay: i * 0.08, duration: 0.6 }}
                   className="group relative overflow-hidden rounded-2xl bg-card hover-lift"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-sand/30">
                     <img
-                      src={s.image}
-                      alt={s.title}
+                      src={cardImage}
+                      alt={s.items[0]?.name || s.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      width={1280}
-                      height={960}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-forest-deep/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7">
+                      <div className="max-w-sm">
+                        <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-forest-deep text-cream shadow-elegant">
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <p className="mt-4 text-xs uppercase tracking-[0.22em] text-cream/80">
+                          {s.items.length} sub service{ s.items.length === 1 ? "" : "s" }
+                        </p>
+                      </div>
+                    </div>
                   </div>
                   <div className="p-7">
                     <div className="flex items-center gap-3 text-clay">
                       <Icon className="h-5 w-5" />
-                      <span className="text-xs uppercase tracking-[0.2em]">Service 0{i + 1}</span>
+                      <span className="text-xs uppercase tracking-[0.2em]">Service Category 0{i + 1}</span>
                     </div>
                     <h3 className="mt-3 font-display text-2xl md:text-3xl text-forest-deep">{s.title}</h3>
-                    <p className="mt-3 text-foreground/70 leading-relaxed text-pretty">{s.short}</p>
+                    <p className="mt-3 text-foreground/70 leading-relaxed text-pretty">{s.tagline || s.description}</p>
                     <Link
                       to="/services/$slug"
                       params={{ slug: s.slug }}
@@ -216,6 +233,20 @@ function HomePage() {
                     >
                       Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
+                    {s.items.length > 0 && (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {s.items.slice(0, 3).map((item : any) => (
+                          <Link
+                            key={item.slug}
+                            to={`/services/${s.slug}/${item.slug}`}
+                            search={{ serviceId: item.id, categoryId: s.id }}
+                            className="rounded-full border border-border/60 bg-cream px-3 py-1 text-xs text-foreground/70 hover:border-clay hover:text-clay transition-colors"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               );
