@@ -13,6 +13,60 @@ import {
 } from "lucide-react";
 import heroImg from "@/assets/hero-forest.jpg";
 import aboutImg from "@/assets/about-sapling.jpg";
+import giz from "@/assets/Client_Image/1 giz.png";
+import swisscontact from "@/assets/Client_Image/2 swisscontact.jpeg";
+import bgmea from "@/assets/Client_Image/3 bgmea.png";
+import hameem from "@/assets/Client_Image/4 hameem.png";
+import akh from "@/assets/Client_Image/akh.jpg";
+import ambaror from "@/assets/Client_Image/ambaror.jpeg";
+import azimgroup from "@/assets/Client_Image/azim group.png";
+import bengal from "@/assets/Client_Image/bengal.jpg";
+import beximco from "@/assets/Client_Image/beximco.jpg";
+import bluelogo from "@/assets/Client_Image/blue logo.jpg";
+import cckl from "@/assets/Client_Image/CCKL.jpg";
+import crony from "@/assets/Client_Image/crony.png";
+import hamko from "@/assets/Client_Image/hamko.png";
+import images1 from "@/assets/Client_Image/images (1).jpg";
+import images1png from "@/assets/Client_Image/images (1).png";
+import images2 from "@/assets/Client_Image/images (2).jpg";
+import images2png from "@/assets/Client_Image/images (2).png";
+import images3 from "@/assets/Client_Image/images (3).jpg";
+import images3png from "@/assets/Client_Image/images (3).png";
+import images4 from "@/assets/Client_Image/images (4).jpg";
+import images4png from "@/assets/Client_Image/images (4).png";
+import images5 from "@/assets/Client_Image/images (5).jpg";
+import images5png from "@/assets/Client_Image/images (5).png";
+import images6 from "@/assets/Client_Image/images (6).png";
+import images7 from "@/assets/Client_Image/images (7).png";
+import images8 from "@/assets/Client_Image/images (8).png";
+import images9 from "@/assets/Client_Image/images (9).png";
+import images10 from "@/assets/Client_Image/images (10).png";
+import images11 from "@/assets/Client_Image/images (11).png";
+import images12 from "@/assets/Client_Image/images (12).png";
+import images13 from "@/assets/Client_Image/images (13).png";
+import images14 from "@/assets/Client_Image/images (14).png";
+import images15 from "@/assets/Client_Image/images (15).png";
+import nassa from "@/assets/Client_Image/nassa.png";
+import newage from "@/assets/Client_Image/newage.png";
+import noman from "@/assets/Client_Image/noman.jpg";
+import novi from "@/assets/Client_Image/novi.png";
+import nz from "@/assets/Client_Image/nz.jpg";
+import papell from "@/assets/Client_Image/papell.jpg";
+import rrp from "@/assets/Client_Image/rrp.png";
+import shanta from "@/assets/Client_Image/shanta.jpg";
+import shownivers from "@/assets/Client_Image/shownivers.jpg";
+import silver from "@/assets/Client_Image/silver.png";
+import smart from "@/assets/Client_Image/smart.png";
+import sparrow from "@/assets/Client_Image/sparrow.png";
+import square from "@/assets/Client_Image/square.png";
+import wellgroup from "@/assets/Client_Image/well_group_of_industries_logo.jpg";
+import standard from "@/assets/Client_Image/5 stadard.jpg";
+import img1631314 from "@/assets/Client_Image/1631314065782.jpg";
+import img1631373 from "@/assets/Client_Image/1631373460402.jpg";
+import imagesDefaultJpg from "@/assets/Client_Image/images.jpg";
+import imagesDefaultPng from "@/assets/Client_Image/images.png";
+import maxresdefault from "@/assets/Client_Image/maxresdefault.jpg";
+import akij from "@/assets/Client_Image/akij.jpg";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { api } from "@/lib/api";
@@ -53,6 +107,15 @@ const whyChoose = [
   { icon: Building2, title: "Legal Advisors", text: "Labour, company, environmental and tax law support." },
   { icon: Globe2, title: "24/7 Support", text: "Always-on technical help for stakeholders, anywhere." },
   { icon: Leaf, title: "Independent & Impartial", text: "Transparent, conflict-free assurance you can trust." },
+];
+
+const clients = [
+  giz, swisscontact, bgmea, hameem, akh, ambaror, azimgroup, bengal, beximco, bluelogo,
+  cckl, crony, hamko, images1, images1png, images2, images2png, images3, images3png,
+  images4, images4png, images5, images5png, images6, images7, images8, images9, images10,
+  images11, images12, images13, images14, images15, nassa, newage, noman, novi, nz,
+  papell, rrp, shanta, shownivers, silver, smart, sparrow, square, wellgroup, standard,
+  img1631314, img1631373, imagesDefaultJpg, imagesDefaultPng, maxresdefault, akij,
 ];
 
 const serviceIcons = [ShieldCheck, FileBarChart, Leaf, GraduationCap, Globe2, Users, Building2];
@@ -273,6 +336,40 @@ function HomePage() {
                 <p className="mt-2 text-sm text-foreground/65 leading-relaxed">{w.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OUR VALUABLE CLIENTS */}
+      <section className="py-24 md:py-32 bg-sand/40">
+        <div className="container-edge">
+          <SectionHeading
+            eyebrow="Our Partners"
+            title={<>Trusted by leading <em className="font-display italic text-clay">organizations globally</em>.</>}
+            description="NBM International partners with industry leaders across sectors to drive ESG compliance and sustainability excellence."
+            align="center"
+          />
+          <div className="mt-16">
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
+              {clients.map((client, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ delay: (index % 6) * 0.05, duration: 0.5 }}
+                  className="group relative bg-cream rounded-2xl border border-border/60 shadow-soft hover:shadow-elegant hover:border-clay/30 transition-all duration-300 overflow-hidden p-4 md:p-6 h-32 md:h-40 flex items-center justify-center"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-forest-deep/0 to-forest-deep/5 group-hover:from-forest-deep/5 group-hover:to-forest-deep/10 transition-all duration-300" />
+                  <img
+                    src={client}
+                    alt={`Client logo ${index + 1}`}
+                    className="relative h-full w-full object-contain group-hover:scale-105 transition-transform duration-300 filter group-hover:drop-shadow-lg"
+                    loading="lazy"
+                  />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

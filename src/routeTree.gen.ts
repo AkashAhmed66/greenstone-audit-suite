@@ -20,13 +20,16 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CertificateCheckRouteImport } from './routes/certificate-check'
+import { Route as BrochureRouteImport } from './routes/brochure'
 import { Route as AboutEcotecRouteImport } from './routes/about-ecotec'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TrainingsIndexRouteImport } from './routes/trainings.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
 import { Route as TrainingsSchedulesRouteImport } from './routes/trainings.schedules'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as SectorsSlugRouteImport } from './routes/sectors.$slug'
 import { Route as ServicesSlugServiceSlugRouteImport } from './routes/services.$slug.$serviceSlug'
 
 const WhoWeWorkWithRoute = WhoWeWorkWithRouteImport.update({
@@ -84,6 +87,11 @@ const CertificateCheckRoute = CertificateCheckRouteImport.update({
   path: '/certificate-check',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrochureRoute = BrochureRouteImport.update({
+  id: '/brochure',
+  path: '/brochure',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutEcotecRoute = AboutEcotecRouteImport.update({
   id: '/about-ecotec',
   path: '/about-ecotec',
@@ -109,6 +117,11 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SectorsIndexRoute = SectorsIndexRouteImport.update({
+  id: '/sectors/',
+  path: '/sectors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainingsSchedulesRoute = TrainingsSchedulesRouteImport.update({
   id: '/schedules',
   path: '/schedules',
@@ -117,6 +130,11 @@ const TrainingsSchedulesRoute = TrainingsSchedulesRouteImport.update({
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsSlugRoute = SectorsSlugRouteImport.update({
+  id: '/sectors/$slug',
+  path: '/sectors/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSlugServiceSlugRoute = ServicesSlugServiceSlugRouteImport.update({
@@ -129,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/about-ecotec': typeof AboutEcotecRoute
+  '/brochure': typeof BrochureRoute
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -140,8 +159,10 @@ export interface FileRoutesByFullPath {
   '/terms-of-use': typeof TermsOfUseRoute
   '/trainings': typeof TrainingsRouteWithChildren
   '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
   '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/trainings/': typeof TrainingsIndexRoute
   '/services/$slug/$serviceSlug': typeof ServicesSlugServiceSlugRoute
@@ -150,6 +171,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/about-ecotec': typeof AboutEcotecRoute
+  '/brochure': typeof BrochureRoute
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -160,8 +182,10 @@ export interface FileRoutesByTo {
   '/sustainability': typeof SustainabilityRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
   '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/sectors': typeof SectorsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/trainings': typeof TrainingsIndexRoute
   '/services/$slug/$serviceSlug': typeof ServicesSlugServiceSlugRoute
@@ -171,6 +195,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/about-ecotec': typeof AboutEcotecRoute
+  '/brochure': typeof BrochureRoute
   '/certificate-check': typeof CertificateCheckRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -182,8 +207,10 @@ export interface FileRoutesById {
   '/terms-of-use': typeof TermsOfUseRoute
   '/trainings': typeof TrainingsRouteWithChildren
   '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/sectors/$slug': typeof SectorsSlugRoute
   '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/trainings/': typeof TrainingsIndexRoute
   '/services/$slug/$serviceSlug': typeof ServicesSlugServiceSlugRoute
@@ -194,6 +221,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/about-ecotec'
+    | '/brochure'
     | '/certificate-check'
     | '/contact'
     | '/industries'
@@ -205,8 +233,10 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/trainings'
     | '/who-we-work-with'
+    | '/sectors/$slug'
     | '/services/$slug'
     | '/trainings/schedules'
+    | '/sectors/'
     | '/services/'
     | '/trainings/'
     | '/services/$slug/$serviceSlug'
@@ -215,6 +245,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/about-ecotec'
+    | '/brochure'
     | '/certificate-check'
     | '/contact'
     | '/industries'
@@ -225,8 +256,10 @@ export interface FileRouteTypes {
     | '/sustainability'
     | '/terms-of-use'
     | '/who-we-work-with'
+    | '/sectors/$slug'
     | '/services/$slug'
     | '/trainings/schedules'
+    | '/sectors'
     | '/services'
     | '/trainings'
     | '/services/$slug/$serviceSlug'
@@ -235,6 +268,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/about-ecotec'
+    | '/brochure'
     | '/certificate-check'
     | '/contact'
     | '/industries'
@@ -246,8 +280,10 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/trainings'
     | '/who-we-work-with'
+    | '/sectors/$slug'
     | '/services/$slug'
     | '/trainings/schedules'
+    | '/sectors/'
     | '/services/'
     | '/trainings/'
     | '/services/$slug/$serviceSlug'
@@ -257,6 +293,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AboutEcotecRoute: typeof AboutEcotecRoute
+  BrochureRoute: typeof BrochureRoute
   CertificateCheckRoute: typeof CertificateCheckRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
@@ -268,7 +305,9 @@ export interface RootRouteChildren {
   TermsOfUseRoute: typeof TermsOfUseRoute
   TrainingsRoute: typeof TrainingsRouteWithChildren
   WhoWeWorkWithRoute: typeof WhoWeWorkWithRoute
+  SectorsSlugRoute: typeof SectorsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRouteWithChildren
+  SectorsIndexRoute: typeof SectorsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -351,6 +390,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CertificateCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brochure': {
+      id: '/brochure'
+      path: '/brochure'
+      fullPath: '/brochure'
+      preLoaderRoute: typeof BrochureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about-ecotec': {
       id: '/about-ecotec'
       path: '/about-ecotec'
@@ -386,6 +432,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sectors/': {
+      id: '/sectors/'
+      path: '/sectors'
+      fullPath: '/sectors/'
+      preLoaderRoute: typeof SectorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trainings/schedules': {
       id: '/trainings/schedules'
       path: '/schedules'
@@ -398,6 +451,13 @@ declare module '@tanstack/react-router' {
       path: '/services/$slug'
       fullPath: '/services/$slug'
       preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/$slug': {
+      id: '/sectors/$slug'
+      path: '/sectors/$slug'
+      fullPath: '/sectors/$slug'
+      preLoaderRoute: typeof SectorsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/$slug/$serviceSlug': {
@@ -440,6 +500,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AboutEcotecRoute: AboutEcotecRoute,
+  BrochureRoute: BrochureRoute,
   CertificateCheckRoute: CertificateCheckRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
@@ -451,7 +512,9 @@ const rootRouteChildren: RootRouteChildren = {
   TermsOfUseRoute: TermsOfUseRoute,
   TrainingsRoute: TrainingsRouteWithChildren,
   WhoWeWorkWithRoute: WhoWeWorkWithRoute,
+  SectorsSlugRoute: SectorsSlugRoute,
   ServicesSlugRoute: ServicesSlugRouteWithChildren,
+  SectorsIndexRoute: SectorsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport

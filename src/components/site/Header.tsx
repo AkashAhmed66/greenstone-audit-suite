@@ -13,16 +13,33 @@ type ServiceNavItem = {
   items: ServiceCategory["items"];
 };
 
+const sectors = [
+  { slug: "consumer-goods-and-retail", label: "Consumer Goods & Retail", description: "Build consumer trust through compliance and supply chain transparency." },
+  { slug: "food-and-beverage", label: "Food and Beverage", description: "Fresh thinking to turn risk into advantage." },
+  { slug: "financial-professional-services", label: "Financial & Professional Services", description: "Managing complex financial and regulatory challenges." },
+  { slug: "energy-renewables", label: "Energy and Renewables", description: "Manage risk and unlock opportunities in clean energy transition." },
+  { slug: "transportation-mobility", label: "Transportation and Mobility", description: "Strengthening logistics and operational excellence." },
+  { slug: "technology-telecommunications", label: "Technology and Telecommunications", description: "Building resilience in rapidly evolving sectors." },
+  { slug: "construction-engineering", label: "Construction and Engineering", description: "Helping companies build safely and sustainably." },
+  { slug: "healthcare-medical", label: "Healthcare and Medical", description: "Stringent requirements need an experienced partner." },
+  { slug: "marine-shipping", label: "Marine and Shipping", description: "Supporting safe and compliant maritime operations." },
+];
+
 const navLinks: NavLink[] = [
   { to: "/", label: "Home" },
   {
     to: "/about",
     label: "About",
     children: [
-      { to: "/about", label: "About Nbm", description: "NBM overview, mission, vision and service scope." },
+      { to: "/about", label: "About NBM", description: "NBM overview, mission, vision and service scope." },
       { to: "/quality-and-integrity", label: "Quality & Integrity", description: "Ethics, impartiality and reporting commitments." },
       { to: "/who-we-work-with", label: "Who We Work With", description: "How we collaborate across the value chain." },
     ],
+  },
+  {
+    to: "/sectors",
+    label: "Sectors",
+    children: sectors.map(s => ({ to: `/sectors/${s.slug}`, label: s.label, description: s.description })),
   },
   {
     to: "/services",
@@ -183,7 +200,7 @@ export function Header() {
                   {link.label}
                   {hasChildren && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
                 </Link>
-                {hasChildren && openDropdown === link.label && link.label !== "Services" && (
+                {hasChildren && openDropdown === link.label && link.label !== "Services" && link.label !== "Sectors" && (
                   <div className="absolute left-0 top-full pt-3 z-50">
                     <div className="min-w-[280px] rounded-xl border border-border/60 bg-cream shadow-elegant overflow-hidden">
                       <ul className="py-2">
@@ -192,6 +209,32 @@ export function Header() {
                             <Link
                               to={c.to}
                               className="block px-4 py-3 hover:bg-sand/50 transition-colors group"
+                              onClick={() => setOpenDropdown(null)}
+                            >
+                              <p className="text-sm font-medium text-forest-deep group-hover:text-clay transition-colors">
+                                {c.label}
+                              </p>
+                              {c.description && (
+                                <p className="mt-0.5 text-xs text-foreground/60 leading-snug">
+                                  {c.description}
+                                </p>
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                {link.label === "Sectors" && openDropdown === link.label && link.children && link.children.length > 0 && (
+                  <div className="absolute left-0 top-full pt-3 z-50">
+                    <div className="w-[420px] max-w-[calc(100vw-2rem)] max-h-[560px] rounded-2xl border border-border/60 bg-cream shadow-elegant overflow-hidden flex flex-col">
+                      <ul className="py-2 overflow-y-auto flex-1">
+                        {link.children!.map((c) => (
+                          <li key={c.to}>
+                            <Link
+                              to={c.to}
+                              className="block px-4 py-3 hover:bg-sand/50 transition-colors group border-b border-border/30 last:border-0"
                               onClick={() => setOpenDropdown(null)}
                             >
                               <p className="text-sm font-medium text-forest-deep group-hover:text-clay transition-colors">
@@ -314,7 +357,7 @@ export function Header() {
             <span className="hidden xl:inline">+880 1716 403090</span>
           </a>
           <Button asChild size="sm" className="rounded-full bg-forest-deep hover:bg-forest text-cream px-5">
-            <Link to="/contact">Get a Quote</Link>
+            <Link to="/brochure">Brochure</Link>
           </Button>
         </div>
 
@@ -417,7 +460,7 @@ export function Header() {
               );
             })}
             <Button asChild className="mt-4 rounded-full bg-forest-deep text-cream">
-              <Link to="/contact" onClick={() => setOpen(false)}>Get a Quote</Link>
+              <Link to="/brochure" onClick={() => setOpen(false)}>Brochure</Link>
             </Button>
           </nav>
         </div>
