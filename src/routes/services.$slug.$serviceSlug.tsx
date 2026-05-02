@@ -245,7 +245,7 @@ function ServiceDetailPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-foreground/95 p-5 border border-border/60 overflow-auto">
+                <div className="minimal-scrollbar mt-6 rounded-2xl bg-foreground/95 p-5 border border-border/60 overflow-auto">
                   <p className="text-xs uppercase tracking-[0.24em] text-cream/70">Complete API Response</p>
                   <pre className="mt-3 text-xs text-cream/90 whitespace-pre-wrap break-words">{JSON.stringify(rawResponse, null, 2)}</pre>
                 </div>
@@ -264,7 +264,7 @@ function ServiceDetailPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 space-y-2">
+                <div className="minimal-scrollbar mt-5 max-h-[24rem] space-y-2 overflow-y-auto">
                   {detail.items.map((item: ServiceDetail["items"][number]) => (
                     <Link
                       key={item.slug}

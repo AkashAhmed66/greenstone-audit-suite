@@ -195,7 +195,7 @@ function ServiceCategoryPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 space-y-2">
+                <div className="minimal-scrollbar mt-5 max-h-[24rem] space-y-2 overflow-y-auto">
                   {cat.items.map((item: ServiceCategory["items"][number]) => (
                     <Link
                       key={item.slug}
