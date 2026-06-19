@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, ChevronDown, ChevronRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
-import { api, type ServiceCategory } from "@/lib/api";
+import { api, type ServiceCategory, type ProjectGroup } from "@/lib/api";
 
 type DropdownItem = { to: string; label: string; description?: string };
 type NavLink = { to: string; label: string; children?: DropdownItem[] };
@@ -54,14 +54,7 @@ const navLinks: NavLink[] = [
       { to: "/services/it-and-software-service", label: "IT & Software Service" },
     ],
   },
-  {
-    to: "/trainings",
-    label: "Trainings",
-    children: [
-      { to: "/trainings", label: "Trainings", description: "Our full course catalogue." },
-      { to: "/trainings/schedules", label: "Training Schedules", description: "Upcoming public sessions." },
-    ],
-  },
+  { to: "/projects", label: "Projects" },
   { to: "/certificate-check", label: "Certificate Check" },
   { to: "/sustainability", label: "Sustainability" },
   { to: "/contact", label: "Contact" },
@@ -77,6 +70,8 @@ export function Header() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [serviceNav, setServiceNav] = useState<ServiceNavItem[]>([]);
   const [hoveredServiceSlug, setHoveredServiceSlug] = useState<string | null>(null);
+  const [projectNav, setProjectNav] = useState<ProjectGroup[]>([]);
+  const [hoveredProjectSlug, setHoveredProjectSlug] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -104,6 +99,23 @@ export function Header() {
     }
   }, [hoveredServiceSlug, openDropdown, serviceNav]);
 
+  useEffect(() => {
+    let mounted = true;
+    api.getProjectGroups().then((groups) => {
+      if (!mounted) return;
+      setProjectNav(groups);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (openDropdown === "Projects" && projectNav.length > 0 && !hoveredProjectSlug) {
+      setHoveredProjectSlug(projectNav[0].slug);
+    }
+  }, [hoveredProjectSlug, openDropdown, projectNav]);
+
   const handleEnter = (label: string) => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     setOpenDropdown(label);
@@ -122,6 +134,7 @@ export function Header() {
     : "text-white/85 hover:text-white";
 
   const hoveredService = serviceNav.find((entry) => entry.category.slug === hoveredServiceSlug) ?? serviceNav[0];
+  const hoveredProject = projectNav.find((group) => group.slug === hoveredProjectSlug) ?? projectNav[0];
 
   const extractPayloadData = (payload: unknown): unknown => {
     if (!payload || typeof payload !== "object") return null;
@@ -183,7 +196,10 @@ export function Header() {
 
         <nav className="hidden lg:flex items-center gap-0.5">
           {navLinks.map((link) => {
-            const hasChildren = !!link.children?.length || (link.label === "Services" && serviceNav.length > 0);
+            const hasChildren =
+              !!link.children?.length ||
+              (link.label === "Services" && serviceNav.length > 0) ||
+              (link.label === "Projects" && projectNav.length > 0);
             return (
               <div
                 key={link.label}
@@ -200,7 +216,7 @@ export function Header() {
                   {link.label}
                   {hasChildren && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
                 </Link>
-                {hasChildren && openDropdown === link.label && link.label !== "Services" && link.label !== "Sectors" && (
+                {hasChildren && openDropdown === link.label && link.label !== "Services" && link.label !== "Sectors" && link.label !== "Projects" && (
                   <div className="absolute left-0 top-full pt-3 z-50">
                     <div className="min-w-[280px] rounded-xl border border-border/60 bg-cream shadow-elegant overflow-hidden">
                       <ul className="py-2">
@@ -343,6 +359,82 @@ export function Header() {
                     </div>
                   </div>
                 )}
+                {link.label === "Projects" && openDropdown === link.label && projectNav.length > 0 && (
+                  <div className="absolute left-0 top-full pt-3 z-50">
+                    <div className="w-[860px] max-w-[calc(100vw-2rem)] h-[560px] rounded-2xl border border-border/60 bg-cream shadow-elegant overflow-hidden">
+                      <div className="grid h-full grid-cols-12 gap-0">
+                        <div className="col-span-4 h-full border-r border-border/60 p-5 bg-sand/20 overflow-y-auto">
+                          <p className="text-xs uppercase tracking-[0.28em] text-clay">Projects</p>
+                          <ul className="mt-4 space-y-2">
+                            {projectNav.map((group) => {
+                              const isActive = hoveredProjectSlug === group.slug || (!hoveredProjectSlug && projectNav[0]?.slug === group.slug);
+                              return (
+                                <li key={group.slug}>
+                                  <button
+                                    type="button"
+                                    onMouseEnter={() => setHoveredProjectSlug(group.slug)}
+                                    onFocus={() => setHoveredProjectSlug(group.slug)}
+                                    onClick={() => setHoveredProjectSlug(group.slug)}
+                                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition-colors ${
+                                      isActive ? "bg-forest-deep/6 text-forest-deep" : "hover:bg-forest-deep/5"
+                                    }`}
+                                  >
+                                    <span className="text-sm font-medium">{group.title}</span>
+                                    <ChevronRight className="h-4 w-4 text-clay" />
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                        <div className="col-span-8 h-full p-5 overflow-y-auto">
+                          {hoveredProject ? (
+                            <>
+                              <div className="flex items-start justify-between gap-4">
+                                <div>
+                                  <p className="text-xs uppercase tracking-[0.28em] text-clay">Projects</p>
+                                  <h3 className="mt-2 font-display text-2xl text-forest-deep">{hoveredProject.title}</h3>
+                                  <p className="mt-2 text-sm text-foreground/65 leading-relaxed max-w-xl">
+                                    {hoveredProject.serviceTypeTitle}
+                                  </p>
+                                </div>
+                                <Link
+                                  to={`/projects`}
+                                  search={{ service: hoveredProject.slug }}
+                                  className="text-sm font-medium text-forest-deep hover:text-clay"
+                                  onClick={() => setOpenDropdown(null)}
+                                >
+                                  View page
+                                </Link>
+                              </div>
+                              <div className="mt-5 grid grid-cols-1 gap-2">
+                                {hoveredProject.projects.map((project) => (
+                                  <Link
+                                    key={project.id}
+                                    to={`/projects/${project.slug}`}
+                                    search={{ projectId: project.id }}
+                                    className="group flex items-start justify-between rounded-2xl border border-border/60 bg-card px-4 py-3 hover:border-clay/50 hover:bg-sand/30 transition-colors"
+                                    onClick={() => setOpenDropdown(null)}
+                                  >
+                                    <div>
+                                      <p className="font-medium text-forest-deep group-hover:text-clay transition-colors">{project.title}</p>
+                                      <p className="mt-1 text-xs text-foreground/60 leading-snug">{project.summary}</p>
+                                    </div>
+                                    <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-clay opacity-70" />
+                                  </Link>
+                                ))}
+                              </div>
+                            </>
+                          ) : (
+                            <div className="flex h-full min-h-[240px] items-center justify-center rounded-2xl border border-dashed border-border/70 bg-sand/20 text-sm text-foreground/60">
+                              Hover a service to see its items.
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
@@ -374,7 +466,10 @@ export function Header() {
         <div className="lg:hidden bg-cream border-t border-border/60 max-h-[calc(100vh-5rem)] overflow-y-auto">
           <nav className="container-edge py-4 flex flex-col">
             {navLinks.map((link) => {
-              const hasChildren = !!link.children?.length || (link.label === "Services" && serviceNav.length > 0);
+              const hasChildren =
+                !!link.children?.length ||
+                (link.label === "Services" && serviceNav.length > 0) ||
+                (link.label === "Projects" && projectNav.length > 0);
               const isExpanded = mobileExpanded === link.label;
               return (
                 <div key={link.label} className="border-b border-border/50 last:border-0">
@@ -396,7 +491,7 @@ export function Header() {
                       </button>
                     )}
                   </div>
-                  {link.label !== "Services" && hasChildren && isExpanded && (
+                  {link.label !== "Services" && link.label !== "Projects" && hasChildren && isExpanded && (
                     <ul className="pb-3 pl-4 space-y-1">
                       {link.children!.map((c) => (
                         <li key={c.to}>
@@ -448,6 +543,36 @@ export function Header() {
                                   className="block py-1 text-sm text-foreground/75 hover:text-forest-deep"
                                 >
                                   {item.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {link.label === "Projects" && hasChildren && isExpanded && (
+                    <div className="pb-3 pl-4 pr-2 space-y-3">
+                      {projectNav.map((group) => (
+                        <div key={group.slug} className="rounded-2xl border border-border/60 bg-sand/20 p-4">
+                          <Link
+                            to={`/projects`}
+                            search={{ service: group.slug }}
+                            onClick={() => setOpen(false)}
+                            className="font-display text-lg text-forest-deep"
+                          >
+                            {group.title}
+                          </Link>
+                          <ul className="mt-3 space-y-1">
+                            {group.projects.map((project) => (
+                              <li key={project.id}>
+                                <Link
+                                  to={`/projects/${project.slug}`}
+                                  search={{ projectId: project.id }}
+                                  onClick={() => setOpen(false)}
+                                  className="block py-1 text-sm text-foreground/75 hover:text-forest-deep"
+                                >
+                                  {project.title}
                                 </Link>
                               </li>
                             ))}

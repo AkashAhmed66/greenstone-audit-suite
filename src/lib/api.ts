@@ -98,6 +98,33 @@ export type TrainingSchedule = {
   status: string;
 };
 
+export type Project = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  description: string;
+  image: string;
+  clientName: string;
+  location: string;
+  duration: string;
+  status: string;
+  categoryId?: string;
+  categoryTitle: string;
+  categorySlug: string;
+  serviceTypeId?: string;
+  serviceTypeTitle: string;
+  serviceTypeSlug: string;
+};
+
+export type ProjectGroup = {
+  slug: string;
+  title: string;
+  serviceTypeTitle: string;
+  serviceTypeSlug: string;
+  projects: Project[];
+};
+
 const delay = <T,>(value: T, ms = 250): Promise<T> =>
   new Promise((resolve) => setTimeout(() => resolve(value), ms));
 
@@ -581,6 +608,84 @@ const fetchNewsFromApi = async (): Promise<SustainabilityNewsItem[]> => {
   }
 };
 
+const normalizeProject = (raw: unknown): Project | null => {
+  if (!isRecord(raw)) return null;
+
+  const title = getString(raw.title ?? raw.name);
+  if (!title) return null;
+
+  const description = getString(raw.description);
+  const category = isRecord(raw.service_category) ? raw.service_category : undefined;
+  const serviceType = category && isRecord(category.service_type) ? category.service_type : undefined;
+
+  const categoryTitle = getString(category?.title) || "Other";
+  const serviceTypeTitle = getString(serviceType?.title);
+
+  return {
+    id: getIdentifierString(raw.id) ?? slugify(title),
+    slug: slugify(title),
+    title,
+    summary: toSummaryFromDescription(description, ""),
+    description,
+    image: toAbsolutePortalUrl(raw.image ?? raw.thumb ?? raw.singleThumb),
+    clientName: getString(raw.clientName ?? raw.client_name ?? raw.client),
+    location: getString(raw.location),
+    duration: getString(raw.duration),
+    status: getString(raw.status),
+    categoryId: getIdentifierString(category?.id ?? raw.service_category_id),
+    categoryTitle,
+    categorySlug: slugify(categoryTitle),
+    serviceTypeId: getIdentifierString(serviceType?.id),
+    serviceTypeTitle,
+    serviceTypeSlug: serviceTypeTitle ? slugify(serviceTypeTitle) : "",
+  };
+};
+
+const fetchProjectsFromApi = async (): Promise<Project[]> => {
+  try {
+    const response = await fetch(`${PORTAL_BASE_URL}/api/projects`, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) return [];
+
+    const payload = (await response.json()) as unknown;
+    const rawProjects = Array.isArray(payload)
+      ? payload
+      : isRecord(payload) && Array.isArray(payload.data)
+        ? payload.data
+        : isRecord(payload) && Array.isArray(payload.projects)
+          ? payload.projects
+          : [];
+
+    return rawProjects
+      .map((item) => normalizeProject(item))
+      .filter((item): item is Project => Boolean(item));
+  } catch {
+    return [];
+  }
+};
+
+export const groupProjectsByCategory = (projects: Project[]): ProjectGroup[] => {
+  const groups = new Map<string, ProjectGroup>();
+  for (const project of projects) {
+    const existing = groups.get(project.categorySlug);
+    if (existing) {
+      existing.projects.push(project);
+      continue;
+    }
+    groups.set(project.categorySlug, {
+      slug: project.categorySlug,
+      title: project.categoryTitle,
+      serviceTypeTitle: project.serviceTypeTitle,
+      serviceTypeSlug: project.serviceTypeSlug,
+      projects: [project],
+    });
+  }
+  return Array.from(groups.values());
+};
+
 export const api = {
   getServiceCategories: async (): Promise<ServiceCategory[]> => {
     serviceFlowLog("service-categories.resolve.start");
@@ -791,4 +896,9 @@ export const api = {
     delay(trainingsData.courses as TrainingCourse[]),
   getTrainingSchedules: (): Promise<TrainingSchedule[]> =>
     delay(trainingsData.schedules as TrainingSchedule[]),
+  getProjects: (): Promise<Project[]> => fetchProjectsFromApi(),
+  getProjectGroups: async (): Promise<ProjectGroup[]> => {
+    const projects = await fetchProjectsFromApi();
+    return groupProjectsByCategory(projects);
+  },
 };

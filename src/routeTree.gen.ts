@@ -27,9 +27,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as TrainingsIndexRouteImport } from './routes/trainings.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as TrainingsSchedulesRouteImport } from './routes/trainings.schedules'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SectorsSlugRouteImport } from './routes/sectors.$slug'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as ServicesSlugServiceSlugRouteImport } from './routes/services.$slug.$serviceSlug'
 
 const WhoWeWorkWithRoute = WhoWeWorkWithRouteImport.update({
@@ -122,6 +124,11 @@ const SectorsIndexRoute = SectorsIndexRouteImport.update({
   path: '/sectors/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainingsSchedulesRoute = TrainingsSchedulesRouteImport.update({
   id: '/schedules',
   path: '/schedules',
@@ -135,6 +142,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 const SectorsSlugRoute = SectorsSlugRouteImport.update({
   id: '/sectors/$slug',
   path: '/sectors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSlugServiceSlugRoute = ServicesSlugServiceSlugRouteImport.update({
@@ -159,9 +171,11 @@ export interface FileRoutesByFullPath {
   '/terms-of-use': typeof TermsOfUseRoute
   '/trainings': typeof TrainingsRouteWithChildren
   '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
   '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/trainings/': typeof TrainingsIndexRoute
@@ -182,9 +196,11 @@ export interface FileRoutesByTo {
   '/sustainability': typeof SustainabilityRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
   '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/projects': typeof ProjectsIndexRoute
   '/sectors': typeof SectorsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/trainings': typeof TrainingsIndexRoute
@@ -207,9 +223,11 @@ export interface FileRoutesById {
   '/terms-of-use': typeof TermsOfUseRoute
   '/trainings': typeof TrainingsRouteWithChildren
   '/who-we-work-with': typeof WhoWeWorkWithRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/sectors/$slug': typeof SectorsSlugRoute
   '/services/$slug': typeof ServicesSlugRouteWithChildren
   '/trainings/schedules': typeof TrainingsSchedulesRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/trainings/': typeof TrainingsIndexRoute
@@ -233,9 +251,11 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/trainings'
     | '/who-we-work-with'
+    | '/projects/$slug'
     | '/sectors/$slug'
     | '/services/$slug'
     | '/trainings/schedules'
+    | '/projects/'
     | '/sectors/'
     | '/services/'
     | '/trainings/'
@@ -256,9 +276,11 @@ export interface FileRouteTypes {
     | '/sustainability'
     | '/terms-of-use'
     | '/who-we-work-with'
+    | '/projects/$slug'
     | '/sectors/$slug'
     | '/services/$slug'
     | '/trainings/schedules'
+    | '/projects'
     | '/sectors'
     | '/services'
     | '/trainings'
@@ -280,9 +302,11 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/trainings'
     | '/who-we-work-with'
+    | '/projects/$slug'
     | '/sectors/$slug'
     | '/services/$slug'
     | '/trainings/schedules'
+    | '/projects/'
     | '/sectors/'
     | '/services/'
     | '/trainings/'
@@ -305,8 +329,10 @@ export interface RootRouteChildren {
   TermsOfUseRoute: typeof TermsOfUseRoute
   TrainingsRoute: typeof TrainingsRouteWithChildren
   WhoWeWorkWithRoute: typeof WhoWeWorkWithRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
   SectorsSlugRoute: typeof SectorsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRouteWithChildren
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
   SectorsIndexRoute: typeof SectorsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
@@ -439,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trainings/schedules': {
       id: '/trainings/schedules'
       path: '/schedules'
@@ -458,6 +491,13 @@ declare module '@tanstack/react-router' {
       path: '/sectors/$slug'
       fullPath: '/sectors/$slug'
       preLoaderRoute: typeof SectorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/$slug/$serviceSlug': {
@@ -512,8 +552,10 @@ const rootRouteChildren: RootRouteChildren = {
   TermsOfUseRoute: TermsOfUseRoute,
   TrainingsRoute: TrainingsRouteWithChildren,
   WhoWeWorkWithRoute: WhoWeWorkWithRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
   SectorsSlugRoute: SectorsSlugRoute,
   ServicesSlugRoute: ServicesSlugRouteWithChildren,
+  ProjectsIndexRoute: ProjectsIndexRoute,
   SectorsIndexRoute: SectorsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
