@@ -2,45 +2,24 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Facebook, Linkedin, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
 
-const downloadResources = [
-  { label: "Minimum Wages_ RMG 2018", file: "Minimum Wages_ RMG_ 2018.pdf" },
-  { label: "Minimum Wage_ BEPZA 2018", file: "Minimum Wage_ BEPZA_ 2018.pdf" },
-  { label: "Minimum Wage_ Leather and Shoes 2020", file: "Minimum Wage_ Leather and Shoes Industry_ 2020.pdf" },
-  { label: "Minimum wages_ Plastic Industry 2020", file: "Minimum wages_ Plastic Industry_ 2020.pdf" },
-  { label: "Minimum Wages_Cotton Textile 2018", file: "Minimum Wages_Cotton Textile Industries_2018.pdf" },
-  { label: "Bangladesh Labour Act 2006 (English)", file: "Bangladesh_Labour_Act_2006 (English).pdf" },
-  { label: "Bangladesh Labour Act 2006 Bangla", file: "Bangladesh_Labour_Act_2006_Bangla.pdf" },
-  { label: "Bangladesh Labour Act 2006 (Amendment 2018)", file: "Bangladesh_Labour_Act_2006 (Amendment 2018).pdf" },
-  { label: "Bangladesh Labour Rules 2015 (Bangla)", file: "Bangladesh_Labour_Rules_2015 (Bangla).pdf" },
-  { label: "Bangladesh Labour Rules 2015 (English)", file: "Bangladesh_Labour_Rules_2015 (English).pdf" },
-  { label: "Bangladesh Labour Rules 2015 (Amendment 2022)", file: "Bangladesh_Labour_Rules_2015 (Amendment 2022).pdf" },
-  { label: "Bangladesh EPZ Labor Act 2019 (Bangla)", file: "Bangladesh EPZ Labor Act 2019 (Bangla).pdf" },
-  { label: "Bangladesh EPZ Labor Act 2019 (English)", file: "Bangladesh EPZ Labor Act 2019 (English).pdf" },
-  { label: "Bangladesh EPZ Labour Rules 2022 (Bangla)", file: "Bangladesh EPZ Labour Rules 2022 (Bangla).pdf" },
-  { label: "Bangladesh Environment Conservation Act 1995 Bangla", file: "Bangladesh_Environment_Conservation_Act_1995_Bangla.pdf" },
-  { label: "Bangladesh Environment Conservation Act 1995 (English)", file: "Bangladesh Environment Conservation Act 1995 (English).pdf" },
-  { label: "Bangladesh Environment Conservation Rules 1997 (Bangla)", file: "Bangladesh_Environment_Conservation _Rules_1997_(Bangla).pdf" },
-  { label: "Bangladesh Environment Conservation Rules 1997 (English)", file: "Bangladesh Environment Conservation  Rules 1997 (English).pdf" },
-  { label: "Bangladesh National Building Code (BNBC) 2020 (English)", file: "Bangladesh National Building Code (BNBC), 2020 (English).pdf" },
-  { label: "Bangladesh sludge management 2016 (English)", file: "Bangladesh Standards and Guideline for sludge management 2016 (English).pdf" },
-  { label: "Dangerious Waste Management Rules 2012 (Bangla)", file: "Dangerious Waste Management Rules 2012 (Bangla).pdf" },
-  { label: "Medical Wastage Rules 2008", file: "Medical Wastage Rules 2008.pdf" },
-  { label: "Sound Pollution Control Rules 2006 (Bangla)", file: "Sound Pollution Control Rules 2006 (Bangla).pdf" },
-  { label: "The Acid Control Act 2002", file: "The Acid Control Act 2002.pdf" },
-  { label: "The Constitution of Bangladesh", file: "The Constitution of the Peoples Republic of Bangladesh.pdf" },
-  { label: "The Gas Cylinder Rules 1991 (Bangla)", file: "The Gas Cylinder Rules 1991 (Bangla).pdf" },
-  { label: "The Petroleum Act 1934", file: "The Petroleum Act_ 1934.pdf" },
-  { label: "The Petroleum Act 1937", file: "The Petroleum Act_ 1937.pdf" },
-  { label: "SA8000 International Standard 2014 (Bangla)", file: "SA8000 International Standard 2014 (Bangla).pdf" },
-  { label: "SA8000 International Standard 2014 (English)", file: "SA8000 International Standard 2014 (English).pdf" },
-  { label: "ILO Convention C029 - Forced Labour Convention, 1930", file: "ILO Convenstion_ C029 - Forced Labour Convention, 1930 (No. 29).pdf" },
-  { label: "ILO Convention C087 - Freedom of Association Convention, 1948", file: "ILO Convenstion_ C087 - Freedom of Association and Protection of the Right to Organise Convention, 1948 (No. 87).pdf" },
-  { label: "ILO Convention C098 - Collective Bargaining Convention, 1949", file: "ILO Convenstion_ C098 - Right to Organise and Collective Bargaining Convention, 1949 (No. 98).pdf" },
-  { label: "ILO Convention C100 - Equal Remuneration Convention, 1951", file: "ILO Convenstion_ C100 - Equal Remuneration Convention, 1951 (No. 100).pdf" },
-  { label: "ILO Convention C105 - Abolition of Forced Labour Convention, 1957", file: "ILO Convenstion_ C105 - Abolition of Forced Labour Convention, 1957 (No. 105).pdf" },
-  { label: "ILO Convention C111 - Discrimination Convention, 1958", file: "ILO Convenstion_ C111 - Discrimination (Employment and Occupation) Convention, 1958 (No. 111).pdf" },
-  { label: "ILO Convention C182 - Worst Forms of Child Labour Convention, 1999", file: "ILO Convenstion_ C182 - Worst Forms of Child Labour Convention, 1999 (No. 182).pdf" },
-];
+// Bundle every PDF in src/assets/download_area as a hashed, served asset URL.
+const downloadModules = import.meta.glob("../../assets/download_area/*.pdf", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const downloadResources = Object.entries(downloadModules)
+  .map(([path, url]) => {
+    const file = path.split("/").pop() ?? "document.pdf";
+    const label = file
+      .replace(/\.pdf$/i, "")
+      .replace(/[_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    return { label, file, url };
+  })
+  .sort((a, b) => a.label.localeCompare(b.label));
 
 const usefulLinks = [
   { label: "Labor Ministry", href: "https://mole.gov.bd" },
@@ -73,12 +52,6 @@ const socialLinks = [
   { href: "https://www.facebook.com/nbminternationalltd", icon: Facebook, label: "Facebook" },
   { href: "https://twitter.com/nbminternationalltd", icon: Twitter, label: "Twitter" },
 ];
-
-const downloadBase = "https://portal.nbm-intl.com/assets/download";
-
-function buildDownloadUrl(fileName: string) {
-  return `${downloadBase}/${encodeURI(fileName)}`;
-}
 
 export function Footer() {
   return (
@@ -123,7 +96,8 @@ export function Footer() {
               {downloadResources.map((item) => (
                 <a
                   key={item.file}
-                  href={buildDownloadUrl(item.file)}
+                  href={item.url}
+                  download={item.file}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-start gap-2 rounded-xl px-2 py-2 text-sm text-cream/75 hover:text-cream hover:bg-cream/10 transition-colors"
